@@ -1,64 +1,585 @@
 {
   "titolo": "Realtà",
-  "testo": "",
+  "testo": "Una mappa che parte dalle leggi fisiche e sale, livello dopo livello, fino alla società. Prima la fisica di base, poi la complessità e la vita, quindi il cervello e la mente, la conoscenza e la filosofia, e infine i sistemi umani. Ogni livello poggia su quello precedente, e i collegamenti trasversali mostrano idee che ricompaiono in rami diversi.",
   "figli": [
     {
       "id": "1",
       "titolo": "Fondamenti fisici",
-      "testo": "",
+      "testo": "Il livello più basso della mappa: le leggi e le strutture che rendono possibile tutto il resto. Qui ci sono lo spazio-tempo e la cosmologia, la meccanica quantistica, l'entropia con il suo legame con l'informazione e la matematica dei sistemi dinamici. Sono le fondamenta su cui poggiano la vita, la mente e la società.",
       "figli": [
         {
           "id": "1.1",
           "titolo": "Cosmologia e spazio-tempo",
-          "testo": "",
+          "testo": "La cosmologia studia l'universo nel suo insieme: com'è nato, com'è fatto e come evolve. Si appoggia alla relatività generale, che descrive lo spazio-tempo come qualcosa di dinamico. I punti sotto vanno dall'origine dell'universo fino a domande più speculative, come il ruolo del caso e il futuro delle civiltà.",
           "figli": [
-            { "id": "1.1.1", "titolo": "Big Bang e creazione dell'universo", "testo": "" },
-            { "id": "1.1.2", "titolo": "Relatività generale (1915)", "testo": "" },
-            { "id": "1.1.3", "titolo": "Struttura dello spazio-tempo", "testo": "" },
-            { "id": "1.1.4", "titolo": "Scala di Kardashev", "testo": "" },
-            { "id": "1.1.5", "titolo": "Casualità cosmica", "testo": "" }
+            {
+              "id": "1.1.1",
+              "titolo": "Big Bang e creazione dell'universo",
+              "testo": "Il modello del Big Bang descrive un universo che circa 13,8 miliardi di anni fa era estremamente caldo e denso e che da allora si espande e si raffredda. Le prove principali sono l'espansione osservata delle galassie, la radiazione cosmica di fondo e le abbondanze degli elementi leggeri. Il modello descrive l'evoluzione a partire da uno stato primordiale, ma non dice che cosa ci fosse «prima» né se ci sia stato un istante iniziale in senso stretto."
+            },
+            {
+              "id": "1.1.2",
+              "titolo": "Relatività generale (1915)",
+              "testo": "Einstein la completò nel novembre 1915: la gravità non è una forza che agisce a distanza, ma l'effetto della curvatura dello spazio-tempo prodotta da massa ed energia. Le equazioni di campo legano la geometria a ciò che contiene. Ha previsto la deflessione della luce, le onde gravitazionali e i buchi neri, tutti confermati da osservazioni, ed è alla base della cosmologia moderna."
+            },
+            {
+              "id": "1.1.3",
+              "titolo": "Struttura dello spazio-tempo",
+              "testo": "Nella relatività spazio e tempo formano un'unica varietà a quattro dimensioni, con una geometria data dalla metrica. I coni di luce stabiliscono quali eventi possono influenzarsi: ciò che sta fuori dal cono di un evento non può esserne né causa né effetto. La geometria può essere curva e, su scala cosmica, descrive anche l'espansione dell'universo."
+            },
+            {
+              "id": "1.1.4",
+              "titolo": "Scala di Kardashev",
+              "testo": "Proposta dall'astrofisico Nikolaj Kardashev nel 1964, classifica le civiltà in base all'energia che riescono a usare: il tipo I tutta quella del proprio pianeta, il tipo II quella della propria stella, il tipo III quella di un'intera galassia. È più un esercizio di immaginazione che una teoria, ma lega la crescita delle civiltà ai limiti fisici dell'energia. L'umanità oggi è stimata sotto il tipo I."
+            },
+            {
+              "id": "1.1.5",
+              "titolo": "Casualità cosmica",
+              "testo": "Quanto conta il caso nella storia dell'universo? Secondo la cosmologia inflazionaria, le galassie nascono da minuscole fluttuazioni quantistiche amplificate dall'espansione, quindi da eventi probabilistici. A scale più vicine a noi contano anche contingenze come impatti, estinzioni e condizioni locali. La domanda di fondo resta aperta: se si potesse rifare l'universo, verrebbe uguale?"
+            }
           ]
         },
         {
           "id": "1.2",
           "titolo": "Meccanica quantistica e informazione",
-          "testo": "",
+          "testo": "La teoria che descrive atomi e particelle, in cui lo stato di un sistema è dato da una funzione d'onda e le misure hanno esiti probabilistici. Negli ultimi decenni è diventata sempre più anche una teoria sull'informazione: che cosa si può sapere di un sistema e come l'ambiente ne cambia lo stato. I punti sotto toccano misura, osservatore e rapporto con la relatività.",
           "figli": [
-            { "id": "1.2.1", "titolo": "Decoerenza", "testo": "" },
-            { "id": "1.2.2", "titolo": "Osservatore quantistico", "testo": "" },
-            { "id": "1.2.3", "titolo": "Informazione quantistica", "testo": "" },
-            { "id": "1.2.4", "titolo": "Relazione tra quantistica e relatività", "testo": "" }
+            {
+              "id": "1.2.1",
+              "titolo": "Decoerenza",
+              "testo": "Un sistema quantistico non è mai davvero isolato: interagendo con l'ambiente perde in fretta le sovrapposizioni osservabili e si comporta come se avesse valori definiti. È il motivo per cui gli oggetti di tutti i giorni sembrano classici. La decoerenza spiega l'apparenza del mondo classico, ma da sola non risolve il problema della misura, cioè perché si ottenga un esito singolo."
+            },
+            {
+              "id": "1.2.2",
+              "titolo": "Osservatore quantistico",
+              "testo": "Nella meccanica quantistica la misura sembra avere un ruolo speciale, e da qui nasce la domanda su che cosa conti come osservatore. Nell'interpretazione di Copenaghen è la misura a dare un esito, mentre nella interpretazione a molti mondi non c'è alcun collasso. In genere l'osservatore non deve essere cosciente: basta un'interazione che lasci un'informazione registrata. Il tema resta molto discusso."
+            },
+            {
+              "id": "1.2.3",
+              "titolo": "Informazione quantistica",
+              "testo": "Studia come usare gli stati quantistici per immagazzinare ed elaborare informazione. Il qubit può trovarsi in una sovrapposizione, e l'entanglement lega sistemi distanti con correlazioni non spiegabili in modo classico. Ne derivano il calcolo quantistico e la crittografia quantistica. Ci sono anche limiti precisi: per esempio non si può clonare uno stato quantistico sconosciuto."
+            },
+            {
+              "id": "1.2.4",
+              "titolo": "Relazione tra quantistica e relatività",
+              "testo": "Le due teorie funzionano benissimo nei rispettivi ambiti, ma non si fondono in una teoria quantistica della gravità. Con le altre interazioni la relatività si combina con la meccanica quantistica nella teoria quantistica dei campi, mentre con la gravità si incontrano problemi, per esempio nei buchi neri e nell'universo primordiale. Tra i tentativi ci sono la teoria delle stringhe e la gravità quantistica a loop, e nessuno è ancora confermato."
+            }
           ]
         },
         {
           "id": "1.3",
           "titolo": "Entropia e informazione",
-          "testo": "",
+          "testo": "L'entropia misura quanti modi diversi ci sono di realizzare uno stesso stato osservabile, e quindi quanta informazione manca per descriverlo nel dettaglio. Nata nella termodinamica, è diventata un concetto centrale anche nella teoria dell'informazione. È un ponte tra fisica, vita e mente, e dà una direzione al tempo.",
           "figli": [
-            { "id": "1.3.1", "titolo": "II legge della termodinamica", "testo": "" },
-            { "id": "1.3.2", "titolo": "Arrow of time", "testo": "" },
-            { "id": "1.3.3", "titolo": "Shannon information", "testo": "" },
-            { "id": "1.3.4", "titolo": "Entropia come misura dell'ordine", "testo": "" }
+            {
+              "id": "1.3.1",
+              "titolo": "II legge della termodinamica",
+              "testo": "In un sistema isolato l'entropia totale non diminuisce: il calore passa spontaneamente dal caldo al freddo e non il contrario. Dal punto di vista statistico è una questione di probabilità, perché i microstati disordinati sono enormemente più numerosi di quelli ordinati. Non vieta l'ordine locale: un frigorifero o un essere vivente riducono la propria entropia solo aumentando quella dell'ambiente."
+            },
+            {
+              "id": "1.3.2",
+              "titolo": "Arrow of time",
+              "testo": "Le leggi fondamentali della fisica sono quasi tutte simmetriche rispetto all'inversione del tempo, eppure noi vediamo il tempo scorrere in una sola direzione. La spiegazione più accettata è che l'universo sia partito da uno stato a entropia molto bassa e che da allora l'entropia aumenti. Anche memoria e causalità seguono questa direzione."
+            },
+            {
+              "id": "1.3.3",
+              "titolo": "Shannon information",
+              "testo": "Nel 1948 Claude Shannon definì la quantità di informazione di un messaggio in base alla sua improbabilità: un evento sorprendente porta più informazione di uno scontato. L'unità è il bit, e l'entropia di Shannon misura l'incertezza media di una sorgente. La teoria fissa i limiti della compressione e della comunicazione affidabile ed è alla base delle telecomunicazioni digitali."
+            },
+            {
+              "id": "1.3.4",
+              "titolo": "Entropia come misura dell'ordine",
+              "testo": "Si dice spesso che l'entropia misuri il disordine: è un'approssimazione utile, ma da maneggiare con cura. Più precisamente conta i microstati compatibili con ciò che osserviamo. Una tazza di caffellatte ben mescolato sembra più ordinata di una con latte e caffè separati, ma ha entropia più alta. Le strutture complesse, come la vita, richiedono entropia bassa localmente."
+            }
           ]
         },
         {
           "id": "1.4",
           "titolo": "Sistemi dinamici",
-          "testo": "",
+          "testo": "La matematica dei sistemi che cambiano nel tempo secondo regole definite: dal pendolo al clima, dalle popolazioni animali al cervello. Interessa soprattutto che cosa accade a lungo termine: stabilità, oscillazioni, caos. Offre il linguaggio comune per parlare di complessità e di fenomeni emergenti.",
           "figli": [
-            { "id": "1.4.1", "titolo": "Attrattori", "testo": "" },
-            { "id": "1.4.2", "titolo": "Caos deterministico", "testo": "" },
-            { "id": "1.4.3", "titolo": "Non linearità", "testo": "" },
-            { "id": "1.4.4", "titolo": "Transizioni di fase", "testo": "" }
+            {
+              "id": "1.4.1",
+              "titolo": "Attrattori",
+              "testo": "Un attrattore è lo stato, o l'insieme di stati, verso cui un sistema tende a evolvere a partire da molte condizioni iniziali. Può essere un punto fisso (un pendolo smorzato che si ferma), un ciclo (un'oscillazione regolare) o un attrattore strano, con struttura frattale e comportamento caotico. È un modo per descrivere la stabilità e la memoria di un sistema."
+            },
+            {
+              "id": "1.4.2",
+              "titolo": "Caos deterministico",
+              "testo": "Un sistema caotico segue regole precise, senza alcun caso, ma è così sensibile alle condizioni iniziali che differenze minime si amplificano in modo esponenziale. Il risultato è che a lungo termine è imprevedibile nella pratica pur essendo deterministico in linea di principio. È il celebre effetto farfalla, scoperto da Edward Lorenz studiando modelli meteorologici."
+            },
+            {
+              "id": "1.4.3",
+              "titolo": "Non linearità",
+              "testo": "In un sistema lineare l'effetto è proporzionale alla causa e le parti si sommano. In uno non lineare no: piccole cause possono avere grandi effetti e il tutto è diverso dalla somma delle parti. La non linearità rende possibili retroazioni, soglie, oscillazioni, caos e fenomeni emergenti, e gran parte di ciò che è interessante in natura è non lineare."
+            },
+            {
+              "id": "1.4.4",
+              "titolo": "Transizioni di fase",
+              "testo": "Sono i cambiamenti improvvisi di stato di un sistema al variare di un parametro: l'acqua che gela o bolle, un materiale che diventa magnetico. Vicino al punto critico le fluttuazioni coinvolgono scale di ogni dimensione. L'idea si è estesa ben oltre la fisica, a reti sociali, ecosistemi e cervello, dove piccoli cambiamenti possono produrre svolte qualitative."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titolo": "Complessità e vita, dalla materia alla biologia",
+      "testo": "Come da leggi semplici e da materia inanimata emergono strutture sempre più complesse, fino alla vita. Qui si incontrano l'auto-organizzazione, l'evoluzione intesa come processo di ottimizzazione e un principio unificante proposto da Karl Friston, che vede gli organismi come sistemi che minimizzano la sorpresa. È il passaggio dalla fisica alla biologia.",
+      "figli": [
+        {
+          "id": "2.1",
+          "titolo": "Emergenza e auto-organizzazione",
+          "testo": "Proprietà e strutture che nascono dall'interazione di molte parti semplici, senza un regista e senza essere presenti nelle singole parti: un formicaio, uno stormo, una cellula. L'auto-organizzazione è il processo con cui l'ordine si forma spontaneamente dalle interazioni locali. È il concetto chiave per capire come la complessità possa crescere da sola.",
+          "figli": [
+            {
+              "id": "2.1.1",
+              "titolo": "Sistemi complessi adattivi",
+              "testo": "Sono sistemi composti da molti agenti che interagiscono e cambiano comportamento in base all'esperienza: ecosistemi, sistema immunitario, mercati, cervello. Non hanno un controllo centrale e mostrano comportamenti collettivi che non si leggono nelle singole parti. L'espressione è legata agli studi del Santa Fe Institute. Si adattano di continuo, e questo li rende difficili da prevedere."
+            },
+            {
+              "id": "2.1.2",
+              "titolo": "Criticality",
+              "testo": "Molti sistemi complessi sembrano funzionare vicino a un punto critico, al confine tra ordine rigido e caos. Lì reagiscono a stimoli di ogni dimensione e trasmettono informazione in modo efficiente. L'ipotesi della criticità auto-organizzata, nata dal modello delle valanghe in una pila di sabbia, è stata applicata a terremoti, incendi e attività cerebrale, ed è ancora oggetto di discussione."
+            },
+            {
+              "id": "2.1.3",
+              "titolo": "Feedback loops",
+              "testo": "Un ciclo di retroazione si ha quando l'uscita di un sistema torna a influenzarne l'ingresso. Il feedback negativo stabilizza (il termostato, l'omeostasi), quello positivo amplifica (il panico che si diffonde, la crescita esponenziale). Dalla combinazione dei due nascono equilibri, oscillazioni e cambiamenti improvvisi: è un meccanismo di base della vita, dell'economia e del clima."
+            },
+            {
+              "id": "2.1.4",
+              "titolo": "Strutture emergenti",
+              "testo": "Sono i modelli stabili che compaiono a livelli superiori senza essere progettati: le celle di convezione in una pentola, le macchie sul pelo di un animale, le città. Spesso il livello superiore ha regole proprie, descrivibili senza conoscere ogni dettaglio di quello inferiore. È un tema che attraversa fisica, biologia e società, e collega anche gli ultimi rami di questa mappa."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "titolo": "Evoluzione come algoritmo",
+          "testo": "L'idea, associata a Daniel Dennett, che l'evoluzione sia un procedimento meccanico indipendente dal supporto: dove ci sono variazione, ereditarietà e selezione, c'è evoluzione. Così la si può studiare con strumenti matematici e informatici e applicare oltre la biologia. Non ha uno scopo, ma produce risultati che sembrano progettati.",
+          "figli": [
+            {
+              "id": "2.2.1",
+              "titolo": "Selezione naturale",
+              "testo": "Teorizzata da Darwin e Wallace: in una popolazione gli individui differiscono, alcuni tratti sono ereditabili e chi ha caratteristiche più adatte all'ambiente lascia in media più discendenti. Col tempo quelle caratteristiche si diffondono. La variazione è casuale, la selezione no, e il processo non ha una direzione o un fine prestabiliti."
+            },
+            {
+              "id": "2.2.2",
+              "titolo": "Teoria dei giochi evolutiva",
+              "testo": "Applica la teoria dei giochi alle popolazioni: le strategie sono tratti ereditabili e il successo è il numero di discendenti. Il concetto centrale è la strategia evolutivamente stabile di John Maynard Smith, che una volta diffusa non può essere sostituita da mutanti. Spiega perché esistono cooperazione, bluff e comportamenti ritualizzati nei conflitti."
+            },
+            {
+              "id": "2.2.3",
+              "titolo": "Replicatori (geni, meme…)",
+              "testo": "Un replicatore è qualcosa che fa copie di sé, con piccole variazioni occasionali. Richard Dawkins lo usò per presentare il gene come unità di selezione e propose poi un replicatore culturale, il meme. Se ci sono replicazione, variazione e successo differenziale, scatta una dinamica evolutiva. Quanto il modello valga per la cultura resta controverso."
+            },
+            {
+              "id": "2.2.4",
+              "titolo": "Ottimizzazione evolutiva",
+              "testo": "L'evoluzione si può vedere come una ricerca di soluzioni in uno spazio molto vasto, guidata dalla selezione. L'idea ha ispirato gli algoritmi genetici in informatica. Però non ottimizza in assoluto: resta intrappolata in ottimi locali, dipende dalla storia e dai vincoli, e ottimizza la riproduzione, non la felicità o la verità."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "titolo": "Energia libera e vita",
+          "testo": "Un tentativo di spiegare la vita con un unico principio: gli organismi mantengono la propria struttura in un ambiente che tende al disordine e, per farlo, devono prevedere e ridurre ciò che li sorprende. Il legame con l'entropia (1.3) e con il cervello predittivo (3.1) fa di questa sezione un ponte tra fisica, biologia e mente.",
+          "figli": [
+            {
+              "id": "2.3.1",
+              "titolo": "Free energy principle (Friston)",
+              "testo": "Formulato dal neuroscienziato Karl Friston, afferma che i sistemi viventi agiscono per minimizzare l'energia libera variazionale, una quantità che limita la «sorpresa» delle loro osservazioni. In pratica un organismo mantiene i propri stati vitali restando in condizioni che si aspetta. Il principio è molto ambizioso, ma si discute il suo valore empirico: per alcuni è più un quadro matematico che una teoria testabile."
+            },
+            {
+              "id": "2.3.2",
+              "titolo": "Riduzione dell'incertezza",
+              "testo": "Secondo questa visione, percepire e agire sono due modi di ridurre l'incertezza: si può aggiornare il proprio modello del mondo perché combaci con i dati, oppure agire sul mondo perché combaci con il modello. Cercare informazione e comportarsi con prudenza diventano aspetti dello stesso processo, con un legame diretto con la teoria dell'informazione di Shannon."
+            },
+            {
+              "id": "2.3.3",
+              "titolo": "Adattamento biologico",
+              "testo": "È la capacità degli organismi di sopravvivere in un ambiente che cambia, a livello individuale (omeostasi, apprendimento) e di popolazione (evoluzione). Nel quadro dell'energia libera adattarsi significa che l'organismo affina il proprio modello dell'ambiente e lo mantiene in equilibrio con esso. Il corpo e le sue regolazioni sono già una forma incorporata di previsioni sul mondo."
+            },
+            {
+              "id": "2.3.4",
+              "titolo": "Predizione ambientale",
+              "testo": "Vivere in un ambiente imprevedibile richiede di anticipare ciò che sta per succedere: una pianta che segue l'alternanza di luce e buio, un batterio che risale un gradiente di cibo, un predatore che intercetta la preda. Prevedere permette di agire prima del danno. Nei sistemi nervosi più complessi questa capacità cresce fino al cervello predittivo del ramo successivo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "titolo": "Cervello e mente",
+      "testo": "Dal sistema nervoso a ciò che sperimentiamo: come un organo di circa 86 miliardi di neuroni costruisce percezione, attenzione, memoria e un senso di sé. Questo ramo unisce neuroscienze, psicologia cognitiva e filosofia della mente, e parte dall'idea che il cervello sia soprattutto una macchina che prevede.",
+      "figli": [
+        {
+          "id": "3.1",
+          "titolo": "Predictive processing",
+          "testo": "Una teoria influente secondo cui il cervello non si limita a reagire ai sensi, ma genera di continuo previsioni su ciò che sta per arrivare e usa i segnali sensoriali per correggerle. Percezione, azione e attenzione diventano aspetti di un'unica attività di minimizzazione degli errori di previsione. Si collega al principio dell'energia libera (2.3).",
+          "figli": [
+            {
+              "id": "3.1.1",
+              "titolo": "Cervello predittivo",
+              "testo": "Secondo questa ipotesi il cervello è organizzato in livelli gerarchici: quelli superiori inviano previsioni verso il basso, quelli inferiori restituiscono ciò che la previsione non spiega. Quindi gran parte di ciò che percepiamo viene da ciò che ci aspettiamo. Tra i nomi associati ci sono Helmholtz, Rao e Ballard, Friston, Clark e Hohwy. È un quadro generale, con prove a favore e punti ancora aperti."
+            },
+            {
+              "id": "3.1.2",
+              "titolo": "Errori di predizione",
+              "testo": "Sono la differenza tra ciò che il cervello si aspettava e ciò che arriva davvero, e funzionano da segnale di apprendimento: indicano dove il modello è sbagliato e va corretto. Un esempio ben studiato è la dopamina, che segnala quanto una ricompensa sia migliore o peggiore del previsto. Se non c'è errore, c'è poco da imparare."
+            },
+            {
+              "id": "3.1.3",
+              "titolo": "Percezione come simulazione",
+              "testo": "Non vediamo il mondo direttamente: il cervello costruisce un modello e usa i dati sensoriali per tenerlo agganciato alla realtà. Lo mostrano le illusioni ottiche, i sogni (un modello senza ancoraggio sensoriale) e le allucinazioni. Anil Seth parla di «allucinazione controllata». La percezione somiglia più a un'ipotesi ben vincolata che a una fotografia."
+            },
+            {
+              "id": "3.1.4",
+              "titolo": "Coscienza come modello",
+              "testo": "Alcune teorie sostengono che l'esperienza cosciente derivi da come il cervello modella sé stesso e il proprio stato: un modello del mondo che include il modello di chi lo osserva. Tra queste ci sono la teoria dello schema dell'attenzione di Michael Graziano e il modello del sé di Metzinger. Non spiegano tutto, e si discute se rispondano davvero al problema difficile della coscienza."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "titolo": "Neuroscienze cognitive",
+          "testo": "Lo studio di come i processi mentali (percepire, ricordare, decidere, parlare) dipendano dall'attività del cervello. Combina esperimenti comportamentali, imaging e modelli computazionali. I punti sotto riguardano la capacità del cervello di cambiare, la sua architettura a rete, i meccanismi che selezionano e conservano le informazioni e il ruolo dei modelli interni.",
+          "figli": [
+            {
+              "id": "3.2.1",
+              "titolo": "Plasticità neurale",
+              "testo": "È la capacità del cervello di modificare le proprie connessioni in base all'esperienza. Alla base dell'apprendimento c'è il rafforzamento delle sinapsi usate spesso, riassunto nella frase «i neuroni che si attivano insieme si collegano» (regola di Hebb). È più marcata nell'infanzia, ma dura tutta la vita e permette anche un recupero parziale dopo lesioni."
+            },
+            {
+              "id": "3.2.2",
+              "titolo": "Reti neurali biologiche",
+              "testo": "Il cervello umano contiene circa 86 miliardi di neuroni, ciascuno collegato in media a migliaia di altri, organizzati in reti locali e a lunga distanza. I neuroni comunicano con impulsi elettrici e segnali chimici. Le reti neurali artificiali si sono ispirate a questa struttura, ma ne sono una semplificazione molto forte: i neuroni reali sono molto più complessi."
+            },
+            {
+              "id": "3.2.3",
+              "titolo": "Attenzione e memoria",
+              "testo": "Il cervello riceve molta più informazione di quella che può elaborare, e l'attenzione seleziona che cosa passa. La memoria funziona a più livelli: di lavoro (pochi elementi per pochi secondi), episodica (eventi vissuti), semantica (fatti) e procedurale (abilità). Ricordare non è consultare un archivio: ogni ricordo viene ricostruito e può cambiare."
+            },
+            {
+              "id": "3.2.4",
+              "titolo": "Modelli generativi",
+              "testo": "Un modello generativo è un modello interno capace di produrre dati simili a quelli che arrivano dal mondo: se sa generare ciò che dovrebbe percepire, può confrontarlo con ciò che percepisce davvero. Questo spiega immaginazione, sogno e previsione. Lo stesso approccio è alla base di molti sistemi di intelligenza artificiale e fa da ponte tra neuroscienze e apprendimento automatico."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "titolo": "Bias cognitivi",
+          "testo": "Sono scorciatoie mentali e distorsioni sistematiche del giudizio. Nascono da un cervello che deve decidere in fretta con poche informazioni: di solito funzionano, ma a volte sbagliano in modo prevedibile. Gli studi di Daniel Kahneman e Amos Tversky hanno mostrato quanto la razionalità umana si discosti dal modello ideale.",
+          "figli": [
+            {
+              "id": "3.3.1",
+              "titolo": "Confirmation bias",
+              "testo": "È la tendenza a cercare, interpretare e ricordare le informazioni in modo da confermare ciò che già pensiamo, trascurando le prove contrarie. Agisce anche in chi è molto istruito. È l'opposto del metodo di Popper, che invita a cercare proprio ciò che potrebbe smentire un'ipotesi. Un rimedio è cercare attivamente argomenti contrari."
+            },
+            {
+              "id": "3.3.2",
+              "titolo": "Availability heuristic",
+              "testo": "Si giudica la probabilità di un evento da quanto facilmente ci vengono in mente degli esempi. Dopo aver letto notizie di incidenti aerei se ne sopravvaluta il rischio, mentre si sottovalutano pericoli frequenti ma meno appariscenti. È un caso tipico in cui una regola veloce è utile, ma porta fuori strada quando la memoria è influenzata da emotività o attualità."
+            },
+            {
+              "id": "3.3.3",
+              "titolo": "Cognitive dissonance",
+              "testo": "Teorizzata da Leon Festinger nel 1957: quando abbiamo idee o comportamenti in contraddizione proviamo un disagio e siamo spinti a ridurlo. Spesso lo si fa cambiando l'interpretazione dei fatti più che il comportamento, per esempio sminuendo il valore di ciò che non si è ottenuto. Aiuta a capire perché sia così difficile cambiare idea."
+            },
+            {
+              "id": "3.3.4",
+              "titolo": "Limiti della razionalità",
+              "testo": "Herbert Simon parlò di razionalità limitata: decidiamo con tempo, informazioni e capacità di calcolo finiti, quindi cerchiamo soluzioni «abbastanza buone». Kahneman distingue un pensiero veloce e intuitivo da uno lento e deliberato. I limiti non sono solo difetti: insieme ai bias, questa visione descrive meglio come si decide davvero."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "titolo": "Filosofia della mente",
+          "testo": "Le domande che la scienza da sola non chiude: che cos'è la mente, come si rapporta al cervello, che cosa significa essere coscienti, che cosa siamo noi. Qui si incontrano autori come Daniel Dennett e Thomas Metzinger, che mettono in dubbio un sé inteso come cosa separata e cercano di spiegare l'esperienza in termini di funzioni e modelli.",
+          "figli": [
+            {
+              "id": "3.4.1",
+              "titolo": "Identità e sé",
+              "testo": "Che cosa ci rende la stessa persona nel tempo? Le risposte classiche citano la continuità del corpo, della memoria o del carattere. Molti filosofi e neuroscienziati sostengono che il sé non sia un oggetto ma un processo, una narrazione o un modello costruito dal cervello. David Hume non trovava alcun «io» oltre alle percezioni, e il buddhismo propone una visione simile."
+            },
+            {
+              "id": "3.4.2",
+              "titolo": "Problema difficile della coscienza",
+              "testo": "L'espressione è di David Chalmers (1995): spiegare le funzioni del cervello (attenzione, memoria, resoconto verbale) è un problema «facile» rispetto a chiedersi perché tutto ciò si accompagni a un'esperienza soggettiva, cioè a «come ci si sente». Alcuni pensano che serva una spiegazione nuova, altri, come Dennett, che il problema sia mal posto. È una delle questioni aperte più discusse."
+            },
+            {
+              "id": "3.4.3",
+              "titolo": "Dennett",
+              "testo": "Daniel Dennett (1942–2024) sostenne una visione naturalista della mente: la coscienza si spiega con processi cerebrali in competizione, il «modello delle molteplici versioni», e non esiste un teatro interno dove tutto si presenta. Con l'atteggiamento intenzionale propose di attribuire credenze e desideri ai sistemi quando serve a prevederne il comportamento. Considerava l'evoluzione un algoritmo e il libero arbitrio compatibile con il determinismo."
+            },
+            {
+              "id": "3.4.4",
+              "titolo": "Metzinger",
+              "testo": "Thomas Metzinger (n. 1958), in Being No One, sostiene che il sé non esista come entità ma sia il contenuto di un modello che il cervello costruisce del proprio organismo: un modello «trasparente», che non riconosciamo come modello e che perciò ci sembra reale. Si è occupato anche dell'etica della coscienza artificiale e degli stati alterati di coscienza."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "titolo": "Conoscenza e filosofia, come nasce la verità",
+      "testo": "Come facciamo a sapere ciò che sappiamo, e che cosa significa che qualcosa sia vero? Qui si passa dalla scienza come metodo (epistemologia) alla natura di ciò che esiste (ontologia), fino a una filosofia pratica per vivere con le proprie percezioni e i propri limiti: lo stoicismo.",
+      "figli": [
+        {
+          "id": "4.1",
+          "titolo": "Epistemologia scientifica",
+          "testo": "Lo studio di come la scienza produce conoscenza e di quanto sia affidabile. Dal criterio di Popper alla rivoluzione dei paradigmi di Kuhn, dal pluralismo metodologico di Feyerabend al ragionamento bayesiano, le posizioni cambiano su che cosa distingua una buona teoria e su come la scienza progredisca.",
+          "figli": [
+            {
+              "id": "4.1.1",
+              "titolo": "Karl Popper – falsificabilità",
+              "testo": "Per Popper una teoria è scientifica se può essere smentita da un'osservazione possibile: se nulla potrebbe confutarla, non è scienza. Le teorie non si dimostrano mai vere, ma resistono finché non vengono falsificate. Il criterio serve a distinguere scienza e pseudoscienza. È stato criticato perché nella pratica le teorie vengono spesso salvate con ipotesi aggiuntive."
+            },
+            {
+              "id": "4.1.2",
+              "titolo": "Thomas Kuhn – paradigmi",
+              "testo": "In La struttura delle rivoluzioni scientifiche (1962) Kuhn descrive una scienza che procede per fasi: la «scienza normale» lavora dentro un paradigma condiviso; quando si accumulano anomalie si entra in crisi e, con una rivoluzione, un nuovo paradigma sostituisce il vecchio. Paradigmi diversi sono in parte incommensurabili, e la scelta tra essi non è puramente logica."
+            },
+            {
+              "id": "4.1.3",
+              "titolo": "Feyerabend",
+              "testo": "Paul Feyerabend, in Contro il metodo (1975), sostiene che non esista un unico metodo scientifico valido sempre: la storia mostra che i progressi sono nati anche violando le regole. Propone un anarchismo metodologico, con la formula «tutto può andare», pensata come provocazione contro il dogmatismo. Invita alla pluralità di approcci e alla cautela verso l'autorità della scienza."
+            },
+            {
+              "id": "4.1.4",
+              "titolo": "Bayesian reasoning",
+              "testo": "Il teorema di Bayes dice come aggiornare la fiducia in un'ipotesi alla luce di nuove prove: si parte da una probabilità iniziale (prior), la si combina con quanto le prove sono probabili sotto l'ipotesi e si ottiene una probabilità aggiornata. È un modello di ragionamento razionale in condizioni di incertezza e si usa ovunque, dalla medicina all'intelligenza artificiale. Molti lo considerano il cuore del cervello predittivo."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "titolo": "Ontologia",
+          "testo": "La parte della filosofia che si chiede che cosa esista e come sia fatto ciò che esiste. Qui il tema è il rapporto tra la realtà e i modi in cui la descriviamo: se la conosciamo così com'è, se la costruiamo con i nostri concetti e quanto i modelli scientifici le assomiglino.",
+          "figli": [
+            {
+              "id": "4.2.1",
+              "titolo": "Realismo vs costruttivismo",
+              "testo": "Per il realismo esiste un mondo indipendente da noi, e le buone teorie ne descrivono almeno in parte la struttura. Per il costruttivismo ciò che chiamiamo conoscenza è plasmato dalle nostre categorie, dal linguaggio e dalla società. Le posizioni vanno da un estremo all'altro con molte vie di mezzo, come il realismo critico, che ammette un mondo reale ma conoscibile solo attraverso modelli."
+            },
+            {
+              "id": "4.2.2",
+              "titolo": "Natura della realtà",
+              "testo": "Che cos'è, in fondo, la realtà? Le risposte vanno dal materialismo (esiste solo ciò che è fisico) all'idealismo (la mente è primaria), fino a visioni informazionali, per cui contano più le relazioni e i dati che la materia. La fisica quantistica e il ruolo dell'osservatore rendono la domanda meno ovvia di quanto sembri. È la domanda da cui parte l'intera mappa."
+            },
+            {
+              "id": "4.2.3",
+              "titolo": "Modelli vs mondo reale",
+              "testo": "Ogni teoria scientifica è un modello e, come ricordava Alfred Korzybski, «la mappa non è il territorio»: semplifica per essere utile e funziona entro certi limiti. Un modello può essere ottimo per prevedere senza essere letteralmente vero. Confondere il modello con la realtà è un errore comune, e tenere presente la differenza aiuta a usare i modelli senza idolatrarli."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "titolo": "Filosofia stoica",
+          "testo": "Scuola filosofica nata ad Atene attorno al 300 a.C. con Zenone di Cizio e proseguita a Roma con Seneca, Epitteto e Marco Aurelio. Propone una pratica per vivere bene: distinguere ciò che dipende da noi da ciò che non dipende da noi, e coltivare la virtù e la serenità. Si accorda sorprendentemente con alcune idee sul cervello predittivo e sui bias.",
+          "figli": [
+            {
+              "id": "4.3.1",
+              "titolo": "Distacco cognitivo",
+              "testo": "Gli stoici consigliavano di prendere distanza dalle proprie reazioni e di osservare i pensieri come eventi, senza farsi trascinare. Marco Aurelio si esercitava a descrivere le cose per come sono, senza giudizi aggiunti. Nella psicologia moderna richiama la defusione cognitiva e la terapia cognitivo-comportamentale, che deriva in parte dallo stoicismo."
+            },
+            {
+              "id": "4.3.2",
+              "titolo": "Controllo delle percezioni",
+              "testo": "Per Epitteto non ci turbano le cose, ma i giudizi che ne diamo. Si può esercitare un controllo sul modo in cui interpretiamo ciò che accade, non sugli eventi. Letto con le conoscenze di oggi, è coerente con l'idea che la percezione sia una costruzione: se l'interpretazione è un modello, si può rivedere."
+            },
+            {
+              "id": "4.3.3",
+              "titolo": "Stabilità mentale",
+              "testo": "L'obiettivo pratico dello stoicismo è una serenità che non dipenda dalle circostanze, che gli stoici chiamavano apatheia nel senso di libertà dalle passioni distruttive. Si coltiva con esercizi come la visualizzazione negativa (immaginare le perdite possibili), la riflessione serale e l'accettazione di ciò che non si può cambiare. Non significa insensibilità: le emozioni non vengono eliminate, ma regolate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "titolo": "Sistemi umani e civiltà",
+      "testo": "Il livello più alto della mappa: che cosa succede quando molte menti interagiscono. Gruppi, reti, culture e istituzioni si possono leggere come sistemi complessi, con le stesse dinamiche di emergenza, retroazione ed evoluzione viste nei rami precedenti. Chiude il percorso dalla fisica alla società.",
+      "figli": [
+        {
+          "id": "5.1",
+          "titolo": "Dinamiche sociali come sistemi complessi",
+          "testo": "Società e gruppi analizzati con gli strumenti dei sistemi complessi: reti di relazioni, diffusione, comportamenti collettivi non riconducibili ai singoli. I modelli permettono di spiegare fenomeni come mode, polarizzazione, crisi finanziarie e movimenti sociali partendo dalle interazioni tra individui.",
+          "figli": [
+            {
+              "id": "5.1.1",
+              "titolo": "Network theory",
+              "testo": "Descrive i sistemi come nodi collegati da legami e studia come la forma della rete determini ciò che vi accade. Alcuni risultati noti: il fenomeno del «mondo piccolo» (pochi passaggi collegano due persone qualsiasi), le reti senza scala con pochi hub molto connessi e la forza dei legami deboli di Granovetter, che portano informazioni nuove. Vale per reti sociali, cervello, internet e cellule."
+            },
+            {
+              "id": "5.1.2",
+              "titolo": "Diffusione delle idee",
+              "testo": "Idee, notizie e innovazioni si propagano nelle reti in modo simile a un contagio, ma con differenze importanti: spesso serve essere esposti più volte (contagio complesso). Contano la posizione di chi le lancia, la struttura della rete e quanto l'idea si adatta a chi la riceve. Con i social media velocità e portata sono molto aumentate."
+            },
+            {
+              "id": "5.1.3",
+              "titolo": "Meme theory",
+              "testo": "Introdotta da Dawkins nel 1976, propone che le unità culturali (melodie, mode, credenze) si copino da mente a mente e competano come i geni. La memetica prova a spiegare perché alcune idee si diffondono e altre no. È stata criticata perché il meme è difficile da definire e misurare, ma resta una metafora diffusa e un'ispirazione per le teorie dell'evoluzione culturale."
+            },
+            {
+              "id": "5.1.4",
+              "titolo": "Strutture sociali emergenti",
+              "testo": "Istituzioni, mercati, lingue, norme e città non sono stati progettati da una sola persona, ma sono emersi dalle azioni di molti individui. Adam Smith parlava di «mano invisibile» e Friedrich Hayek di ordini spontanei. Una volta formate, le strutture influenzano a loro volta i comportamenti individuali, con un ciclo di retroazione tra livello micro e macro."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "titolo": "Psicologia evolutiva",
+          "testo": "Spiega la mente e il comportamento umano come prodotti dell'evoluzione, cioè come adattamenti a problemi che i nostri antenati hanno dovuto affrontare. I punti sotto riguardano la vita in gruppo: rango, cooperazione, rivalità e le strategie con cui gli individui perseguono i propri obiettivi sociali. Va usata con cautela, perché è facile inventare spiegazioni plausibili ma difficili da verificare.",
+          "figli": [
+            {
+              "id": "5.2.1",
+              "titolo": "Status e gerarchie",
+              "testo": "In molte specie sociali, esseri umani compresi, esistono gerarchie che regolano l'accesso alle risorse e riducono i conflitti. Si distinguono il dominio (ottenuto con la forza o l'intimidazione) e il prestigio (ottenuto con competenza e ammirazione). Lo status influenza salute, comportamento e autostima, ed è centrale per capire politica, lavoro e cultura."
+            },
+            {
+              "id": "5.2.2",
+              "titolo": "Cooperazione",
+              "testo": "Dal punto di vista evolutivo sorprende, perché chi coopera rischia di essere sfruttato. Le spiegazioni principali sono la selezione di parentela (aiutare chi condivide i geni), l'altruismo reciproco (aiuto oggi, restituito domani), la reputazione e la punizione dei furbi. Nel dilemma del prigioniero ripetuto, studiato da Robert Axelrod, strategie semplici e reciproche come «occhio per occhio» funzionano bene."
+            },
+            {
+              "id": "5.2.3",
+              "titolo": "Competizione",
+              "testo": "Individui e gruppi competono per risorse, partner e status. La selezione naturale favorisce chi ha più successo riproduttivo, ma la competizione prende forme diverse: scontro diretto, rivalità simbolica, corse agli armamenti tra specie (predatori e prede). Negli esseri umani convive con la cooperazione: si coopera dentro il gruppo anche per competere con altri gruppi."
+            },
+            {
+              "id": "5.2.4",
+              "titolo": "Strategie sociali",
+              "testo": "Le persone usano strategie per ottenere ciò che vogliono nei rapporti con gli altri: alleanze, reputazione, inganno, reciprocità, segnali di affidabilità. Molte si possono modellare con la teoria dei giochi: la scelta migliore dipende da ciò che fanno gli altri. Anche le emozioni (rabbia, vergogna, gratitudine) si possono leggere come meccanismi che sostengono queste strategie."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "titolo": "Storia delle idee",
+          "testo": "Il modo in cui il pensiero cambia nel tempo, dalle correnti filosofiche alle trasformazioni culturali. Seguire le idee come se si evolvessero, con variazione, selezione e diffusione, collega questa sezione a quanto visto sull'evoluzione e sulle reti. I punti sotto sono tappe della cultura occidentale, scelte per il loro peso.",
+          "figli": [
+            {
+              "id": "5.3.1",
+              "titolo": "Illuminismo",
+              "testo": "Movimento europeo del Settecento che mise al centro la ragione, la scienza e la critica dell'autorità e della tradizione. Kant lo riassunse con l'invito «osa sapere». Ha dato forma ai diritti individuali, alla tolleranza e alla separazione dei poteri e ha favorito la rivoluzione scientifica e industriale. È stato criticato per l'eccesso di fiducia nella ragione e per la cecità verso colonialismo e schiavitù."
+            },
+            {
+              "id": "5.3.2",
+              "titolo": "Nichilismo",
+              "testo": "Ritiene che valori, senso e verità non abbiano un fondamento oggettivo. Nietzsche lo collega alla «morte di Dio»: se crolla il fondamento religioso, i valori tradizionali perdono forza, con il rischio del vuoto. Per lui andava attraversato, non subìto, creando nuovi valori. Dostoevskij e Turgenev lo hanno raccontato nella letteratura, e il tema è ancora attuale."
+            },
+            {
+              "id": "5.3.3",
+              "titolo": "Modernità e post modernità",
+              "testo": "La modernità si fonda sulla fiducia nel progresso, nella ragione e nelle grandi narrazioni. La postmodernità, dalla seconda metà del Novecento, ne mette in dubbio la pretesa di verità universali: Lyotard parla di «fine delle grandi narrazioni». Mette in luce la pluralità dei punti di vista e il ruolo di linguaggio e potere, ma è accusata anche di relativismo."
+            },
+            {
+              "id": "5.3.4",
+              "titolo": "Evoluzione del pensiero",
+              "testo": "Le idee nascono, si diffondono, competono e si trasformano, con andamenti non lineari: lunghi periodi di continuità e svolte improvvise, come descrive Kuhn per la scienza. Si può leggere la storia delle idee con strumenti evolutivi e di rete: chi le trasmette, quali sono più adatte al proprio tempo, come nuove conoscenze cambiano il modo di pensare. Chiude il percorso della mappa e rimanda ai suoi inizi."
+            }
           ]
         }
       ]
     }
   ],
   "collegamenti": [
-    ["1.2.4", "1.1.2"],
-    ["1.3.2", "1.1.1"],
-    ["1.3.3", "1.2.3"],
-    ["1.4.2", "1.1.5"]
+    [
+      "1.2.4",
+      "1.1.2"
+    ],
+    [
+      "1.3.2",
+      "1.1.1"
+    ],
+    [
+      "1.3.3",
+      "1.2.3"
+    ],
+    [
+      "1.4.2",
+      "1.1.5"
+    ],
+    [
+      "1.3.1",
+      "2.3.1"
+    ],
+    [
+      "1.4.4",
+      "2.1.2"
+    ],
+    [
+      "1.4.3",
+      "2.1.3"
+    ],
+    [
+      "1.2.2",
+      "4.2.2"
+    ],
+    [
+      "2.1.1",
+      "5.1.1"
+    ],
+    [
+      "2.1.4",
+      "5.1.4"
+    ],
+    [
+      "2.2.3",
+      "5.1.3"
+    ],
+    [
+      "2.2.2",
+      "5.2.2"
+    ],
+    [
+      "2.3.1",
+      "3.1.1"
+    ],
+    [
+      "2.3.2",
+      "4.1.4"
+    ],
+    [
+      "3.1.2",
+      "4.1.4"
+    ],
+    [
+      "3.1.3",
+      "4.2.3"
+    ],
+    [
+      "3.1.3",
+      "4.3.2"
+    ],
+    [
+      "3.1.4",
+      "3.4.4"
+    ],
+    [
+      "3.4.2",
+      "3.4.3"
+    ],
+    [
+      "3.3.1",
+      "4.1.1"
+    ],
+    [
+      "4.1.2",
+      "5.3.4"
+    ],
+    [
+      "5.1.2",
+      "5.3.4"
+    ]
   ]
 }
