@@ -1,0 +1,64 @@
+{
+  "titolo": "Realtà",
+  "testo": "",
+  "figli": [
+    {
+      "id": "1",
+      "titolo": "Fondamenti fisici",
+      "testo": "",
+      "figli": [
+        {
+          "id": "1.1",
+          "titolo": "Cosmologia e spazio-tempo",
+          "testo": "",
+          "figli": [
+            { "id": "1.1.1", "titolo": "Big Bang e creazione dell'universo", "testo": "" },
+            { "id": "1.1.2", "titolo": "Relatività generale (1915)", "testo": "" },
+            { "id": "1.1.3", "titolo": "Struttura dello spazio-tempo", "testo": "" },
+            { "id": "1.1.4", "titolo": "Scala di Kardashev", "testo": "" },
+            { "id": "1.1.5", "titolo": "Casualità cosmica", "testo": "" }
+          ]
+        },
+        {
+          "id": "1.2",
+          "titolo": "Meccanica quantistica e informazione",
+          "testo": "",
+          "figli": [
+            { "id": "1.2.1", "titolo": "Decoerenza", "testo": "" },
+            { "id": "1.2.2", "titolo": "Osservatore quantistico", "testo": "" },
+            { "id": "1.2.3", "titolo": "Informazione quantistica", "testo": "" },
+            { "id": "1.2.4", "titolo": "Relazione tra quantistica e relatività", "testo": "" }
+          ]
+        },
+        {
+          "id": "1.3",
+          "titolo": "Entropia e informazione",
+          "testo": "",
+          "figli": [
+            { "id": "1.3.1", "titolo": "II legge della termodinamica", "testo": "" },
+            { "id": "1.3.2", "titolo": "Arrow of time", "testo": "" },
+            { "id": "1.3.3", "titolo": "Shannon information", "testo": "" },
+            { "id": "1.3.4", "titolo": "Entropia come misura dell'ordine", "testo": "" }
+          ]
+        },
+        {
+          "id": "1.4",
+          "titolo": "Sistemi dinamici",
+          "testo": "",
+          "figli": [
+            { "id": "1.4.1", "titolo": "Attrattori", "testo": "" },
+            { "id": "1.4.2", "titolo": "Caos deterministico", "testo": "" },
+            { "id": "1.4.3", "titolo": "Non linearità", "testo": "" },
+            { "id": "1.4.4", "titolo": "Transizioni di fase", "testo": "" }
+          ]
+        }
+      ]
+    }
+  ],
+  "collegamenti": [
+    ["1.2.4", "1.1.2"],
+    ["1.3.2", "1.1.1"],
+    ["1.3.3", "1.2.3"],
+    ["1.4.2", "1.1.5"]
+  ]
+}

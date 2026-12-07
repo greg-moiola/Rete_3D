@@ -1,0 +1,10 @@
+{
+  "name": "Rete di conoscenza 3D",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postCreateCommand": "npm install",
+  "postAttachCommand": "npm run dev",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Rete 3D", "onAutoForward": "openBrowser" }
+  }
+}

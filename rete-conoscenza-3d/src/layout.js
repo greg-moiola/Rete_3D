@@ -1,0 +1,142 @@
+import * as THREE from 'three';
+
+// Raggio (distanza dal genitore) per livello: 1 = rami principali, 2, 3, ...
+const RAGGI = [0, 70, 44, 30, 22, 18, 14];
+// Dimensione dei nodi per livello (0 = radice)
+export const DIMENSIONI = [4.8, 3.2, 2.1, 1.4, 1.1, 0.9, 0.8];
+const ANGOLO_AUREO = Math.PI * (3 - Math.sqrt(5));
+
+function rng(seme) {
+  let a = seme >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const maiuscola = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+/**
+ * Trasforma il JSON annidato in nodi con posizione 3D, archi ad albero e collegamenti trasversali.
+ */
+export function costruisciGrafo(dati) {
+  const rand = rng(20240607);
+  const nodi = [];
+  const perId = new Map();
+  const archi = [];
+
+  function crea(dato, genitore, livello, indice, ramo) {
+    const id = dato.id != null ? String(dato.id) : genitore ? `${genitore.id}.${indice + 1}` : 'radice';
+    const nodo = {
+      id,
+      titolo: maiuscola(dato.titolo || id),
+      testo: dato.testo || '',
+      livello,
+      genitore,
+      figli: [],
+      ramo,
+      pos: new THREE.Vector3(),
+      collegati: new Set(),
+    };
+    if (perId.has(id)) console.warn(`ID duplicato in data.json: ${id}`);
+    perId.set(id, nodo);
+    nodi.push(nodo);
+    if (genitore) {
+      genitore.figli.push(nodo);
+      archi.push({ a: genitore, b: nodo, tipo: 'albero' });
+    }
+    (dato.figli || []).forEach((f, i) => crea(f, nodo, livello + 1, i, livello === 0 ? i : ramo));
+    return nodo;
+  }
+
+  const radice = crea(dati, null, 0, 0, -1);
+
+  // ---- colori: un tono per ogni ramo principale ----
+  const nRami = Math.max(radice.figli.length, 1);
+  const colori = radice.figli.map((_, i) => {
+    const tinta = (205 + (i * 360) / nRami + (i % 2) * 8) % 360;
+    return new THREE.Color().setHSL(tinta / 360, 0.85, 0.62);
+  });
+  for (const n of nodi) {
+    n.colore = n.livello === 0 ? new THREE.Color(0xdfe8ff) : colori[n.ramo].clone();
+    // i livelli profondi sono un po' più chiari, come terminazioni di un neurone
+    if (n.livello > 1) n.colore.offsetHSL(0, -0.05, Math.min(0.03 * (n.livello - 1), 0.1));
+  }
+
+  // ---- posizioni ----
+  // livello 1: distribuiti su una sfera (spirale di Fibonacci)
+  radice.figli.forEach((n, i) => {
+    const k = radice.figli.length;
+    const y = k === 1 ? 0.15 : 1 - (2 * (i + 0.5)) / k;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const fi = i * ANGOLO_AUREO;
+    n.pos.set(Math.cos(fi) * r, y, Math.sin(fi) * r).multiplyScalar(RAGGI[1]);
+  });
+
+  // livelli successivi: i figli si aprono "a ventaglio" in direzione opposta al genitore
+  const su = new THREE.Vector3(0, 1, 0);
+  const alt = new THREE.Vector3(1, 0, 0);
+  function posizionaFigli(n) {
+    const k = n.figli.length;
+    if (k) {
+      const d = n.pos.clone().sub(n.genitore ? n.genitore.pos : new THREE.Vector3()).normalize();
+      const rif = Math.abs(d.dot(su)) > 0.92 ? alt : su;
+      const u = new THREE.Vector3().crossVectors(d, rif).normalize();
+      const v = new THREE.Vector3().crossVectors(d, u).normalize();
+      const aperturaMax = n.livello === 1 ? 1.15 : 1.0; // radianti
+      const fase = rand() * Math.PI * 2;
+      n.figli.forEach((f, i) => {
+        if (n.livello === 0) return; // già posizionati
+        const th = k === 1 ? 0 : Math.acos(1 - (1 - Math.cos(aperturaMax)) * ((i + 0.5) / k));
+        const fi = fase + i * ANGOLO_AUREO;
+        const dir = d.clone().multiplyScalar(Math.cos(th))
+          .addScaledVector(u, Math.sin(th) * Math.cos(fi))
+          .addScaledVector(v, Math.sin(th) * Math.sin(fi));
+        dir.x += (rand() - 0.5) * 0.18; dir.y += (rand() - 0.5) * 0.18; dir.z += (rand() - 0.5) * 0.18;
+        dir.normalize();
+        const raggio = (RAGGI[Math.min(f.livello, RAGGI.length - 1)]) * (0.88 + rand() * 0.26);
+        f.pos.copy(n.pos).addScaledVector(dir, raggio);
+      });
+    }
+    n.figli.forEach(posizionaFigli);
+  }
+  posizionaFigli(radice);
+
+  // ---- collegamenti trasversali ----
+  const links = [];
+  for (const [x, y] of dati.collegamenti || []) {
+    const a = perId.get(String(x));
+    const b = perId.get(String(y));
+    if (!a || !b) { console.warn(`Collegamento ignorato (id non trovato): ${x} - ${y}`); continue; }
+    if (a === b) continue;
+    a.collegati.add(b); b.collegati.add(a);
+    const arco = { a, b, tipo: 'link' };
+    links.push(arco);
+    archi.push(arco);
+  }
+
+  // ---- piccola relazione per evitare sovrapposizioni ----
+  const fissi = new Set([radice, ...radice.figli]);
+  for (let it = 0; it < 80; it++) {
+    for (let i = 0; i < nodi.length; i++) {
+      for (let j = i + 1; j < nodi.length; j++) {
+        const A = nodi[i], B = nodi[j];
+        const minD = 9 + (DIMENSIONI[Math.min(A.livello, 6)] + DIMENSIONI[Math.min(B.livello, 6)]);
+        const delta = B.pos.clone().sub(A.pos);
+        const dist = delta.length() || 0.001;
+        if (dist >= minD) continue;
+        delta.multiplyScalar(((minD - dist) / dist) * 0.5);
+        if (!fissi.has(B)) B.pos.add(delta);
+        if (!fissi.has(A)) A.pos.sub(delta);
+      }
+    }
+  }
+
+  // raggio che contiene tutta la rete (serve per inquadrarla)
+  let raggioTot = 40;
+  for (const n of nodi) raggioTot = Math.max(raggioTot, n.pos.length());
+
+  return { radice, nodi, perId, archi, links, colori, raggioTot };
+}

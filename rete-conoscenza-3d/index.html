@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rete di conoscenza 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="scena"></div>
+
+  <header id="barra">
+    <h1 id="titolo-rete">Rete di conoscenza</h1>
+    <div id="ricerca">
+      <input id="campo-ricerca" type="search" placeholder="Cerca un argomento" autocomplete="off" aria-label="Cerca un argomento" />
+      <ul id="risultati" hidden></ul>
+    </div>
+  </header>
+
+  <div id="comandi">
+    <button id="btn-home" type="button">Vista generale</button>
+    <button id="btn-rotazione" type="button" aria-pressed="true">Rotazione automatica</button>
+  </div>
+
+  <p id="suggerimento">Trascina per ruotare, scorri per avvicinarti, clicca un punto per aprirlo.</p>
+
+  <aside id="pannello" class="nascosto" aria-live="polite">
+    <button id="chiudi" type="button" aria-label="Chiudi">×</button>
+    <nav id="percorso" aria-label="Percorso"></nav>
+    <h2 id="nome"></h2>
+    <div id="testo"></div>
+    <section id="sez-figli">
+      <h3>Sottoargomenti</h3>
+      <div id="figli" class="chips"></div>
+    </section>
+    <section id="sez-link">
+      <h3>Collegato a</h3>
+      <div id="collegati" class="chips"></div>
+    </section>
+  </aside>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
