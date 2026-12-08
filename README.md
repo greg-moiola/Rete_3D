@@ -1,6 +1,6 @@
 # Rete di conoscenza 3D
 
-Una rete di argomenti in 3D, in stile rete neuronale: i rami partono dalla radice, ogni punto si apre in sotto-punti e ognuno ha la sua spiegazione. Si ruota, si zooma, si clicca.
+Una rete di argomenti in 3D che ha l'aspetto di un singolo neurone: la radice è il soma luminoso, i rami principali sono i dendriti (un colore ciascuno), gli argomenti sono i punti luminosi lungo i rami e ognuno ha la sua spiegazione. Si ruota, si zooma, si clicca. L'assone dorato e i rametti con le spine sono solo decorazione.
 
 ## Avvio in Codespace (o in locale)
 
@@ -57,7 +57,8 @@ Aggiungere il punto 2 significa aggiungere un altro blocco dentro il primo `"fig
 | Spostare | tasto destro (o due dita) e trascina |
 | Aprire un punto | clic / tocco |
 | Tornare indietro | Esc, oppure "Vista generale" |
-| Cercare | campo in alto a sinistra |
+| Cercare | campo in alto a destra |
+| Regolare la grafica | pulsante "impostazioni" (bagliore, spessore, punti, profondità, rotazione, etichette) |
 | Link diretto a un punto | aggiungi `#1.2.3` all'indirizzo |
 
 ## Struttura
