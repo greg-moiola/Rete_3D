@@ -3,10 +3,10 @@ import * as THREE from 'three';
 // Raggio (distanza dal genitore) per livello: 1 = rami principali, 2, 3, ...
 const RAGGI = [0, 70, 44, 30, 22, 18, 14];
 // Dimensione dei nodi per livello (0 = radice)
-export const DIMENSIONI = [4.8, 3.2, 2.1, 1.4, 1.1, 0.9, 0.8];
+export const DIMENSIONI = [5, 2.6, 1.7, 1.25, 1, 0.9, 0.8];
 const ANGOLO_AUREO = Math.PI * (3 - Math.sqrt(5));
 
-function rng(seme) {
+export function rng(seme) {
   let a = seme >>> 0;
   return () => {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -53,16 +53,14 @@ export function costruisciGrafo(dati) {
 
   const radice = crea(dati, null, 0, 0, -1);
 
-  // ---- colori: un tono per ogni ramo principale ----
-  const nRami = Math.max(radice.figli.length, 1);
-  const colori = radice.figli.map((_, i) => {
-    const tinta = (205 + (i * 360) / nRami + (i % 2) * 8) % 360;
-    return new THREE.Color().setHSL(tinta / 360, 0.85, 0.62);
-  });
+  // ---- colori: un tono per ogni ramo principale (tavolozza da neurone al microscopio) ----
+  const TAVOLOZZA = ['#5ec8d8', '#f2a33a', '#e85d9e', '#9aa8ff', '#8fe3a8', '#f27e5b', '#c58bff'];
+  const colori = radice.figli.map((_, i) => new THREE.Color(TAVOLOZZA[i % TAVOLOZZA.length]));
+  const bianco = new THREE.Color(0xffffff);
   for (const n of nodi) {
-    n.colore = n.livello === 0 ? new THREE.Color(0xdfe8ff) : colori[n.ramo].clone();
-    // i livelli profondi sono un po' più chiari, come terminazioni di un neurone
-    if (n.livello > 1) n.colore.offsetHSL(0, -0.05, Math.min(0.03 * (n.livello - 1), 0.1));
+    n.colore = n.livello === 0 ? new THREE.Color(0xcfeeff) : colori[n.ramo].clone();
+    // le terminazioni sono un po' più chiare, come le punte di un dendrite
+    if (n.livello > 1) n.colore.lerp(bianco, Math.min(0.09 * (n.livello - 1), 0.3));
   }
 
   // ---- posizioni ----
