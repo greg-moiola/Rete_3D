@@ -6,7 +6,7 @@
   <title>Rete di conoscenza 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div id="scena"></div>
@@ -14,17 +14,29 @@
   <header id="barra">
     <h1 id="titolo-rete">Rete di conoscenza</h1>
     <div id="ricerca">
-      <input id="campo-ricerca" type="search" placeholder="Cerca un argomento" autocomplete="off" aria-label="Cerca un argomento" />
+      <input id="campo-ricerca" type="search" placeholder="cerca un argomento" autocomplete="off" aria-label="Cerca un argomento" />
       <ul id="risultati" hidden></ul>
     </div>
   </header>
 
   <div id="comandi">
-    <button id="btn-home" type="button">Vista generale</button>
-    <button id="btn-rotazione" type="button" aria-pressed="true">Rotazione automatica</button>
+    <button id="btn-home" type="button">vista generale</button>
+    <button id="btn-rotazione" type="button" aria-pressed="true">rotazione</button>
+    <button id="btn-impostazioni" type="button" aria-expanded="false" aria-controls="impostazioni">impostazioni</button>
   </div>
 
-  <p id="suggerimento">Trascina per ruotare, scorri per avvicinarti, clicca un punto per aprirlo.</p>
+  <section id="impostazioni" hidden aria-label="Impostazioni grafiche">
+    <label><span>bagliore</span><input id="imp-bagliore" type="range" min="0" max="2" step="0.05" value="0.7" /></label>
+    <label><span>spessore rami</span><input id="imp-spessore" type="range" min="0.2" max="2" step="0.05" value="1" /></label>
+    <label><span>dimensione punti</span><input id="imp-punti" type="range" min="0.4" max="2.5" step="0.05" value="1" /></label>
+    <label><span>profondità</span><input id="imp-profondita" type="range" min="0" max="0.004" step="0.0001" value="0.0009" /></label>
+    <label><span>velocità rotazione</span><input id="imp-velocita" type="range" min="0" max="2" step="0.05" value="0.45" /></label>
+    <label><span>dimensione etichette</span><input id="imp-etichette" type="range" min="0.7" max="1.6" step="0.05" value="1" /></label>
+    <label class="spunta"><input id="imp-spine" type="checkbox" checked /><span>mostra spine e rametti</span></label>
+    <button id="imp-reset" type="button">ripristina</button>
+  </section>
+
+  <p id="suggerimento">soma: la realtà · dendriti: i rami della conoscenza · punti luminosi: gli argomenti</p>
 
   <aside id="pannello" class="nascosto" aria-live="polite">
     <button id="chiudi" type="button" aria-label="Chiudi">×</button>
@@ -32,11 +44,11 @@
     <h2 id="nome"></h2>
     <div id="testo"></div>
     <section id="sez-figli">
-      <h3>Sottoargomenti</h3>
+      <h3>sottoargomenti</h3>
       <div id="figli" class="chips"></div>
     </section>
     <section id="sez-link">
-      <h3>Collegato a</h3>
+      <h3>collegato a</h3>
       <div id="collegati" class="chips"></div>
     </section>
   </aside>
