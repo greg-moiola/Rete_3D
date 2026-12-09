@@ -36,6 +36,16 @@
               "id": "1.1.5",
               "titolo": "Casualità cosmica",
               "testo": "Quanto conta il caso nella storia dell'universo? Secondo la cosmologia inflazionaria, le galassie nascono da minuscole fluttuazioni quantistiche amplificate dall'espansione, quindi da eventi probabilistici. A scale più vicine a noi contano anche contingenze come impatti, estinzioni e condizioni locali. La domanda di fondo resta aperta: se si potesse rifare l'universo, verrebbe uguale?"
+            },
+            {
+              "id": "1.1.6",
+              "titolo": "Materia oscura ed energia oscura",
+              "testo": "Le osservazioni sulla rotazione delle galassie e sull'espansione dell'universo indicano che la materia visibile è solo circa il 5% del totale. Il resto sarebbe materia oscura (circa il 27%) ed energia oscura (circa il 68%), che accelera l'espansione. Non sappiamo ancora di che cosa siano fatte."
+            },
+            {
+              "id": "1.1.7",
+              "titolo": "Buchi neri",
+              "testo": "Regioni in cui la gravità è così intensa che nulla, nemmeno la luce, può uscire oltre l'orizzonte degli eventi. Sono previsti dalla relatività generale e osservati con le onde gravitazionali e le immagini dell'Event Horizon Telescope. Mettono alla prova la fisica perché uniscono gravità, termodinamica e informazione."
             }
           ]
         },
@@ -63,6 +73,16 @@
               "id": "1.2.4",
               "titolo": "Relazione tra quantistica e relatività",
               "testo": "Le due teorie funzionano benissimo nei rispettivi ambiti, ma non si fondono in una teoria quantistica della gravità. Con le altre interazioni la relatività si combina con la meccanica quantistica nella teoria quantistica dei campi, mentre con la gravità si incontrano problemi, per esempio nei buchi neri e nell'universo primordiale. Tra i tentativi ci sono la teoria delle stringhe e la gravità quantistica a loop, e nessuno è ancora confermato."
+            },
+            {
+              "id": "1.2.5",
+              "titolo": "Entanglement",
+              "testo": "Due sistemi quantistici possono essere legati in modo che lo stato di uno non si descriva senza l'altro, anche a grande distanza. Le misure mostrano correlazioni più forti di quelle ammesse da qualunque teoria classica locale (disuguaglianze di Bell). Non permette però di inviare messaggi più veloci della luce."
+            },
+            {
+              "id": "1.2.6",
+              "titolo": "Principio di indeterminazione",
+              "testo": "Formulato da Heisenberg nel 1927: alcune coppie di grandezze, come posizione e quantità di moto, non possono essere note entrambe con precisione illimitata. Non dipende dagli strumenti, ma dalla natura ondulatoria degli oggetti quantistici. Fissa un limite fondamentale a ciò che si può prevedere."
             }
           ]
         },
@@ -90,6 +110,16 @@
               "id": "1.3.4",
               "titolo": "Entropia come misura dell'ordine",
               "testo": "Si dice spesso che l'entropia misuri il disordine: è un'approssimazione utile, ma da maneggiare con cura. Più precisamente conta i microstati compatibili con ciò che osserviamo. Una tazza di caffellatte ben mescolato sembra più ordinata di una con latte e caffè separati, ma ha entropia più alta. Le strutture complesse, come la vita, richiedono entropia bassa localmente."
+            },
+            {
+              "id": "1.3.5",
+              "titolo": "Demone di Maxwell",
+              "testo": "Esperimento mentale del 1867: un essere capace di vedere le singole molecole potrebbe separare quelle veloci da quelle lente e ridurre l'entropia di un gas. La soluzione passa dall'informazione: per misurare e poi cancellare la memoria il demone deve dissipare energia. Lega direttamente termodinamica e informazione."
+            },
+            {
+              "id": "1.3.6",
+              "titolo": "Principio di Landauer",
+              "testo": "Cancellare un bit di informazione ha un costo energetico minimo di kT·ln 2, dissipato come calore. Mostra che l'informazione è un fatto fisico e non solo astratto. Pone un limite all'efficienza di qualunque calcolo, quello dei computer come quello dei cervelli."
             }
           ]
         },
@@ -117,6 +147,16 @@
               "id": "1.4.4",
               "titolo": "Transizioni di fase",
               "testo": "Sono i cambiamenti improvvisi di stato di un sistema al variare di un parametro: l'acqua che gela o bolle, un materiale che diventa magnetico. Vicino al punto critico le fluttuazioni coinvolgono scale di ogni dimensione. L'idea si è estesa ben oltre la fisica, a reti sociali, ecosistemi e cervello, dove piccoli cambiamenti possono produrre svolte qualitative."
+            },
+            {
+              "id": "1.4.5",
+              "titolo": "Biforcazioni",
+              "testo": "Una biforcazione è il punto in cui, variando un parametro, il comportamento di un sistema cambia in modo qualitativo: un equilibrio si divide in due, compaiono oscillazioni, comincia il caos. L'esempio classico è la mappa logistica, dove il raddoppio del periodo porta al caos. Aiuta a capire come nascano le svolte improvvise."
+            },
+            {
+              "id": "1.4.6",
+              "titolo": "Frattali",
+              "testo": "Strutture che mostrano dettagli a ogni scala e hanno dimensione non intera. Gli attrattori strani del caos sono frattali, e molte forme naturali, come i rami degli alberi, i polmoni e i dendriti dei neuroni, ne ricordano l'aspetto. Servono a descrivere forme irregolari che la geometria classica non coglie."
             }
           ]
         }
@@ -151,6 +191,16 @@
               "id": "2.1.4",
               "titolo": "Strutture emergenti",
               "testo": "Sono i modelli stabili che compaiono a livelli superiori senza essere progettati: le celle di convezione in una pentola, le macchie sul pelo di un animale, le città. Spesso il livello superiore ha regole proprie, descrivibili senza conoscere ogni dettaglio di quello inferiore. È un tema che attraversa fisica, biologia e società, e collega anche gli ultimi rami di questa mappa."
+            },
+            {
+              "id": "2.1.5",
+              "titolo": "Autopoiesi",
+              "testo": "Concetto di Humberto Maturana e Francisco Varela: un sistema vivente produce e mantiene sé stesso, rigenerando i propri componenti e il proprio confine. È una definizione della vita basata sull'organizzazione e non sulla composizione. Ha influenzato scienze cognitive e teoria dei sistemi."
+            },
+            {
+              "id": "2.1.6",
+              "titolo": "Origine della vita",
+              "testo": "Come la materia inanimata sia passata a sistemi che si replicano è ancora una questione aperta. Le ipotesi principali sono il mondo a RNA, il metabolismo che precede la replicazione e le sorgenti idrotermali sul fondo marino. In ogni caso serve un flusso di energia che tenga il sistema lontano dall'equilibrio."
             }
           ]
         },
@@ -178,6 +228,16 @@
               "id": "2.2.4",
               "titolo": "Ottimizzazione evolutiva",
               "testo": "L'evoluzione si può vedere come una ricerca di soluzioni in uno spazio molto vasto, guidata dalla selezione. L'idea ha ispirato gli algoritmi genetici in informatica. Però non ottimizza in assoluto: resta intrappolata in ottimi locali, dipende dalla storia e dai vincoli, e ottimizza la riproduzione, non la felicità o la verità."
+            },
+            {
+              "id": "2.2.5",
+              "titolo": "Coevoluzione",
+              "testo": "Specie che interagiscono, come predatori e prede o piante e impollinatori, si influenzano a vicenda e si adattano in modo reciproco. L'ipotesi della Regina Rossa descrive questa corsa agli armamenti: bisogna evolvere di continuo solo per restare al proprio posto. È un tipico caso di retroazione evolutiva."
+            },
+            {
+              "id": "2.2.6",
+              "titolo": "Selezione sessuale",
+              "testo": "Teorizzata da Darwin: alcuni tratti evolvono perché aumentano il successo nell'accoppiamento, anche a scapito della sopravvivenza, come la coda del pavone. Può produrre segnali costosi e affidabili e competizione tra individui dello stesso sesso. Nella specie umana è stata proposta come fattore nell'evoluzione di alcuni tratti mentali e culturali, ipotesi ancora discussa."
             }
           ]
         },
@@ -205,6 +265,16 @@
               "id": "2.3.4",
               "titolo": "Predizione ambientale",
               "testo": "Vivere in un ambiente imprevedibile richiede di anticipare ciò che sta per succedere: una pianta che segue l'alternanza di luce e buio, un batterio che risale un gradiente di cibo, un predatore che intercetta la preda. Prevedere permette di agire prima del danno. Nei sistemi nervosi più complessi questa capacità cresce fino al cervello predittivo del ramo successivo."
+            },
+            {
+              "id": "2.3.5",
+              "titolo": "Omeostasi",
+              "testo": "È la capacità di un organismo di mantenere stabili le proprie variabili vitali, come temperatura, pH e glicemia, grazie a retroazioni negative. Il termine risale a Walter Cannon. Nel quadro dell'energia libera, restare entro limiti ristretti è proprio ciò che significa continuare a esistere."
+            },
+            {
+              "id": "2.3.6",
+              "titolo": "Strutture dissipative",
+              "testo": "Idea di Ilya Prigogine: sistemi lontani dall'equilibrio che scambiano energia con l'ambiente possono formare strutture ordinate, come vortici o celle di convezione, producendo entropia all'esterno. La vita ne è l'esempio più complesso. Spiega come l'ordine locale sia compatibile con la seconda legge della termodinamica."
             }
           ]
         }
@@ -239,6 +309,16 @@
               "id": "3.1.4",
               "titolo": "Coscienza come modello",
               "testo": "Alcune teorie sostengono che l'esperienza cosciente derivi da come il cervello modella sé stesso e il proprio stato: un modello del mondo che include il modello di chi lo osserva. Tra queste ci sono la teoria dello schema dell'attenzione di Michael Graziano e il modello del sé di Metzinger. Non spiegano tutto, e si discute se rispondano davvero al problema difficile della coscienza."
+            },
+            {
+              "id": "3.1.5",
+              "titolo": "Precisione e attenzione",
+              "testo": "Nel predictive processing non tutti gli errori di previsione contano allo stesso modo: il cervello assegna a ciascuno un peso in base all'affidabilità stimata, cioè la precisione. L'attenzione sarebbe proprio questo aggiustamento dei pesi. Squilibri del meccanismo sono stati proposti come base di alcune condizioni psichiatriche, ipotesi ancora in studio."
+            },
+            {
+              "id": "3.1.6",
+              "titolo": "Inferenza attiva",
+              "testo": "Estensione del cervello predittivo: oltre ad aggiornare il modello, l'organismo può agire sul mondo per far avverare le proprie previsioni. Il movimento diventa così un modo di ridurre l'errore, e non solo la risposta a un comando. È il collegamento tra percezione, azione e principio dell'energia libera."
             }
           ]
         },
@@ -266,6 +346,16 @@
               "id": "3.2.4",
               "titolo": "Modelli generativi",
               "testo": "Un modello generativo è un modello interno capace di produrre dati simili a quelli che arrivano dal mondo: se sa generare ciò che dovrebbe percepire, può confrontarlo con ciò che percepisce davvero. Questo spiega immaginazione, sogno e previsione. Lo stesso approccio è alla base di molti sistemi di intelligenza artificiale e fa da ponte tra neuroscienze e apprendimento automatico."
+            },
+            {
+              "id": "3.2.5",
+              "titolo": "Reti neurali artificiali",
+              "testo": "Modelli matematici ispirati in modo molto libero ai neuroni: unità semplici collegate da pesi regolati dall'apprendimento. Le reti profonde riconoscono immagini, linguaggio e schemi complessi, e si discute quanto somiglino davvero al cervello. Offrono comunque un laboratorio per testare idee su apprendimento e rappresentazione."
+            },
+            {
+              "id": "3.2.6",
+              "titolo": "Sonno e consolidamento",
+              "testo": "Durante il sonno il cervello riattiva e riorganizza i ricordi recenti, rafforzando quelli utili e attenuando il resto. Hanno ruoli diversi il sonno profondo e quello REM. Dormire poco peggiora attenzione, memoria e regolazione emotiva."
             }
           ]
         },
@@ -293,6 +383,16 @@
               "id": "3.3.4",
               "titolo": "Limiti della razionalità",
               "testo": "Herbert Simon parlò di razionalità limitata: decidiamo con tempo, informazioni e capacità di calcolo finiti, quindi cerchiamo soluzioni «abbastanza buone». Kahneman distingue un pensiero veloce e intuitivo da uno lento e deliberato. I limiti non sono solo difetti: insieme ai bias, questa visione descrive meglio come si decide davvero."
+            },
+            {
+              "id": "3.3.5",
+              "titolo": "Effetto Dunning-Kruger",
+              "testo": "Descritto da Dunning e Kruger nel 1999: chi ha poche competenze in un campo tende a sopravvalutarsi, perché gli mancano anche gli strumenti per accorgersi degli errori. L'interpretazione statistica dell'effetto è discussa, ma l'idea che la metacognizione richieda competenza resta utile."
+            },
+            {
+              "id": "3.3.6",
+              "titolo": "Effetto framing",
+              "testo": "Il modo in cui un problema viene presentato cambia la scelta, anche se i fatti sono gli stessi: una cura con il 90% di sopravvivenza sembra migliore di una con il 10% di mortalità. Mostrato da Kahneman e Tversky, indica che le preferenze non sono sempre stabili. Va tenuto presente quando si comunicano dati e rischi."
             }
           ]
         },
@@ -320,6 +420,16 @@
               "id": "3.4.4",
               "titolo": "Metzinger",
               "testo": "Thomas Metzinger (n. 1958), in Being No One, sostiene che il sé non esista come entità ma sia il contenuto di un modello che il cervello costruisce del proprio organismo: un modello «trasparente», che non riconosciamo come modello e che perciò ci sembra reale. Si è occupato anche dell'etica della coscienza artificiale e degli stati alterati di coscienza."
+            },
+            {
+              "id": "3.4.5",
+              "titolo": "Libero arbitrio",
+              "testo": "Siamo davvero liberi di scegliere o le scelte sono determinate da cause precedenti? Il compatibilismo, sostenuto anche da Dennett, afferma che libertà e determinismo possono convivere. Gli esperimenti di Libet, spesso citati contro il libero arbitrio, hanno interpretazioni discusse."
+            },
+            {
+              "id": "3.4.6",
+              "titolo": "Intelligenza artificiale e coscienza",
+              "testo": "Un sistema di intelligenza artificiale può essere cosciente? Le teorie funzionaliste dicono che dipenda dall'organizzazione e non dal materiale, altre che serva un corpo vivente. Metzinger invita alla cautela etica: prima di creare sistemi che potrebbero soffrire serve capire meglio la coscienza."
             }
           ]
         }
@@ -354,6 +464,16 @@
               "id": "4.1.4",
               "titolo": "Bayesian reasoning",
               "testo": "Il teorema di Bayes dice come aggiornare la fiducia in un'ipotesi alla luce di nuove prove: si parte da una probabilità iniziale (prior), la si combina con quanto le prove sono probabili sotto l'ipotesi e si ottiene una probabilità aggiornata. È un modello di ragionamento razionale in condizioni di incertezza e si usa ovunque, dalla medicina all'intelligenza artificiale. Molti lo considerano il cuore del cervello predittivo."
+            },
+            {
+              "id": "4.1.5",
+              "titolo": "Crisi della replicabilità",
+              "testo": "Un risultato scientifico è solido se altri riescono a ottenerlo ripetendo lo studio. Negli ultimi anni, in psicologia e medicina, molti studi non si sono replicati, e ciò ha spinto verso pre-registrazioni, dati aperti e campioni più ampi. È un banco di prova pratico per l'idea di falsificabilità."
+            },
+            {
+              "id": "4.1.6",
+              "titolo": "Rasoio di Occam",
+              "testo": "Tra spiegazioni che prevedono ugualmente bene, preferire la più semplice. Non garantisce la verità, ma riduce il rischio di aggiungere ipotesi inutili. In forma bayesiana, le teorie più complesse sono penalizzate perché distribuiscono la probabilità su più possibilità."
             }
           ]
         },
@@ -376,6 +496,16 @@
               "id": "4.2.3",
               "titolo": "Modelli vs mondo reale",
               "testo": "Ogni teoria scientifica è un modello e, come ricordava Alfred Korzybski, «la mappa non è il territorio»: semplifica per essere utile e funziona entro certi limiti. Un modello può essere ottimo per prevedere senza essere letteralmente vero. Confondere il modello con la realtà è un errore comune, e tenere presente la differenza aiuta a usare i modelli senza idolatrarli."
+            },
+            {
+              "id": "4.2.4",
+              "titolo": "Emergentismo vs riduzionismo",
+              "testo": "Il riduzionismo spiega il tutto con le sue parti più piccole; l'emergentismo sostiene che ai livelli superiori compaiano proprietà con leggi proprie. I due approcci sono spesso complementari: una cellula è fatta di molecole, ma non si capisce solo elencandole. Il tema attraversa tutta questa mappa."
+            },
+            {
+              "id": "4.2.5",
+              "titolo": "It from bit",
+              "testo": "John Wheeler propose che alla base della fisica ci siano domande e risposte, cioè informazione: «it from bit». Il principio olografico e l'entropia dei buchi neri vanno in questa direzione. È un'ipotesi ancora speculativa che unisce fisica, informazione e ontologia."
             }
           ]
         },
@@ -398,6 +528,16 @@
               "id": "4.3.3",
               "titolo": "Stabilità mentale",
               "testo": "L'obiettivo pratico dello stoicismo è una serenità che non dipenda dalle circostanze, che gli stoici chiamavano apatheia nel senso di libertà dalle passioni distruttive. Si coltiva con esercizi come la visualizzazione negativa (immaginare le perdite possibili), la riflessione serale e l'accettazione di ciò che non si può cambiare. Non significa insensibilità: le emozioni non vengono eliminate, ma regolate."
+            },
+            {
+              "id": "4.3.4",
+              "titolo": "Dicotomia del controllo",
+              "testo": "Principio centrale di Epitteto: alcune cose dipendono da noi (giudizi, impulsi, scelte), altre no (corpo, reputazione, eventi). Concentrare gli sforzi solo sulle prime riduce frustrazione e ansia. È alla base degli esercizi stoici di accettazione."
+            },
+            {
+              "id": "4.3.5",
+              "titolo": "Memento mori e accettazione del destino",
+              "testo": "Due pratiche stoiche: ricordarsi della propria mortalità per dare valore al tempo, e accettare ciò che accade come parte del proprio percorso. Si ritrovano in Seneca e Marco Aurelio. Più che rassegnazione, vogliono orientare l'attenzione verso ciò che si può fare."
             }
           ]
         }
@@ -432,6 +572,16 @@
               "id": "5.1.4",
               "titolo": "Strutture sociali emergenti",
               "testo": "Istituzioni, mercati, lingue, norme e città non sono stati progettati da una sola persona, ma sono emersi dalle azioni di molti individui. Adam Smith parlava di «mano invisibile» e Friedrich Hayek di ordini spontanei. Una volta formate, le strutture influenzano a loro volta i comportamenti individuali, con un ciclo di retroazione tra livello micro e macro."
+            },
+            {
+              "id": "5.1.5",
+              "titolo": "Teoria dei giochi",
+              "testo": "Studia le decisioni di individui che si influenzano a vicenda. Concetti come l'equilibrio di Nash e il dilemma del prigioniero spiegano perché comportamenti razionali per il singolo possano portare a esiti collettivi peggiori. Si applica a economia, politica e biologia."
+            },
+            {
+              "id": "5.1.6",
+              "titolo": "Polarizzazione e camere dell'eco",
+              "testo": "Nelle reti sociali le persone tendono a collegarsi con chi la pensa come loro, e gli algoritmi possono rafforzare il fenomeno. Le opinioni si consolidano nel gruppo e si allontanano da quelle degli altri. Gli studi mostrano effetti reali, ma più variabili di quanto si pensi."
             }
           ]
         },
@@ -459,6 +609,16 @@
               "id": "5.2.4",
               "titolo": "Strategie sociali",
               "testo": "Le persone usano strategie per ottenere ciò che vogliono nei rapporti con gli altri: alleanze, reputazione, inganno, reciprocità, segnali di affidabilità. Molte si possono modellare con la teoria dei giochi: la scelta migliore dipende da ciò che fanno gli altri. Anche le emozioni (rabbia, vergogna, gratitudine) si possono leggere come meccanismi che sostengono queste strategie."
+            },
+            {
+              "id": "5.2.5",
+              "titolo": "Gruppi e identità sociale",
+              "testo": "Gli esseri umani formano facilmente gruppi, anche in base a criteri arbitrari, e tendono a favorire il proprio. Gli esperimenti di Tajfel mostrano che basta una divisione minima. Lo stesso meccanismo può sostenere sia la solidarietà interna sia i conflitti con l'esterno."
+            },
+            {
+              "id": "5.2.6",
+              "titolo": "Coevoluzione geni-cultura",
+              "testo": "Gli esseri umani apprendono moltissimo dagli altri, e la cultura ha modificato la selezione genetica: un esempio è la tolleranza al lattosio da adulti nelle popolazioni di allevatori. Geni e cultura si influenzano a vicenda. Aiuta a spiegare la rapidità dell'adattamento umano."
             }
           ]
         },
@@ -486,6 +646,16 @@
               "id": "5.3.4",
               "titolo": "Evoluzione del pensiero",
               "testo": "Le idee nascono, si diffondono, competono e si trasformano, con andamenti non lineari: lunghi periodi di continuità e svolte improvvise, come descrive Kuhn per la scienza. Si può leggere la storia delle idee con strumenti evolutivi e di rete: chi le trasmette, quali sono più adatte al proprio tempo, come nuove conoscenze cambiano il modo di pensare. Chiude il percorso della mappa e rimanda ai suoi inizi."
+            },
+            {
+              "id": "5.3.5",
+              "titolo": "Rivoluzione scientifica",
+              "testo": "Tra Cinquecento e Seicento, con Copernico, Galileo, Newton e Bacone, nasce un metodo che unisce osservazione, esperimento e matematica. Cambia l'immagine dell'universo e il modo di cercare la conoscenza. Prepara l'Illuminismo e la tecnologia moderna."
+            },
+            {
+              "id": "5.3.6",
+              "titolo": "Intelligenza artificiale e società",
+              "testo": "Sistemi capaci di apprendere e di generare testi, immagini e decisioni stanno cambiando lavoro, informazione e istruzione. Pongono questioni di affidabilità, responsabilità e distribuzione del potere. Si possono leggere come un nuovo strato di rete che amplifica la diffusione delle idee."
             }
           ]
         }
@@ -580,6 +750,438 @@
     [
       "5.1.2",
       "5.3.4"
+    ],
+    [
+      "1.1.6",
+      "4.2.2"
+    ],
+    [
+      "1.1.7",
+      "1.3.1"
+    ],
+    [
+      "1.1.7",
+      "1.2.4"
+    ],
+    [
+      "1.2.5",
+      "1.2.3"
+    ],
+    [
+      "1.2.5",
+      "4.2.5"
+    ],
+    [
+      "1.2.6",
+      "1.1.5"
+    ],
+    [
+      "1.2.6",
+      "2.3.2"
+    ],
+    [
+      "1.3.5",
+      "1.3.6"
+    ],
+    [
+      "1.3.5",
+      "2.3.6"
+    ],
+    [
+      "1.3.6",
+      "3.2.2"
+    ],
+    [
+      "1.3.6",
+      "1.2.3"
+    ],
+    [
+      "1.4.5",
+      "1.4.2"
+    ],
+    [
+      "1.4.5",
+      "2.1.2"
+    ],
+    [
+      "1.4.6",
+      "3.2.2"
+    ],
+    [
+      "1.4.6",
+      "1.4.1"
+    ],
+    [
+      "2.1.5",
+      "2.3.3"
+    ],
+    [
+      "2.1.5",
+      "2.3.5"
+    ],
+    [
+      "2.1.6",
+      "1.3.1"
+    ],
+    [
+      "2.1.6",
+      "2.3.6"
+    ],
+    [
+      "2.1.6",
+      "2.2.3"
+    ],
+    [
+      "2.2.5",
+      "2.2.2"
+    ],
+    [
+      "2.2.5",
+      "5.2.4"
+    ],
+    [
+      "2.2.6",
+      "5.2.1"
+    ],
+    [
+      "2.2.6",
+      "2.2.1"
+    ],
+    [
+      "2.3.5",
+      "2.3.3"
+    ],
+    [
+      "2.3.5",
+      "4.3.3"
+    ],
+    [
+      "2.3.6",
+      "1.4.4"
+    ],
+    [
+      "3.1.5",
+      "3.2.3"
+    ],
+    [
+      "3.1.5",
+      "2.3.2"
+    ],
+    [
+      "3.1.6",
+      "2.3.1"
+    ],
+    [
+      "3.1.6",
+      "2.3.4"
+    ],
+    [
+      "3.2.5",
+      "3.2.2"
+    ],
+    [
+      "3.2.5",
+      "5.3.6"
+    ],
+    [
+      "3.2.5",
+      "3.2.4"
+    ],
+    [
+      "3.2.6",
+      "3.2.3"
+    ],
+    [
+      "3.2.6",
+      "3.2.1"
+    ],
+    [
+      "3.3.5",
+      "3.3.4"
+    ],
+    [
+      "3.3.5",
+      "4.1.5"
+    ],
+    [
+      "3.3.6",
+      "3.3.4"
+    ],
+    [
+      "3.3.6",
+      "5.1.2"
+    ],
+    [
+      "3.4.5",
+      "3.4.3"
+    ],
+    [
+      "3.4.5",
+      "1.4.2"
+    ],
+    [
+      "3.4.6",
+      "3.4.4"
+    ],
+    [
+      "3.4.6",
+      "5.3.6"
+    ],
+    [
+      "3.4.6",
+      "3.4.2"
+    ],
+    [
+      "4.1.5",
+      "4.1.1"
+    ],
+    [
+      "4.1.5",
+      "3.3.1"
+    ],
+    [
+      "4.1.6",
+      "4.1.4"
+    ],
+    [
+      "4.1.6",
+      "4.2.3"
+    ],
+    [
+      "4.2.4",
+      "2.1.4"
+    ],
+    [
+      "4.2.4",
+      "5.1.4"
+    ],
+    [
+      "4.2.5",
+      "1.3.3"
+    ],
+    [
+      "4.2.5",
+      "1.1.7"
+    ],
+    [
+      "4.3.4",
+      "4.3.2"
+    ],
+    [
+      "4.3.4",
+      "3.4.5"
+    ],
+    [
+      "4.3.5",
+      "4.3.3"
+    ],
+    [
+      "4.3.5",
+      "5.3.2"
+    ],
+    [
+      "5.1.5",
+      "2.2.2"
+    ],
+    [
+      "5.1.5",
+      "5.2.4"
+    ],
+    [
+      "5.1.6",
+      "3.3.1"
+    ],
+    [
+      "5.1.6",
+      "5.1.2"
+    ],
+    [
+      "5.2.5",
+      "5.2.3"
+    ],
+    [
+      "5.2.5",
+      "3.3.3"
+    ],
+    [
+      "5.2.6",
+      "2.2.3"
+    ],
+    [
+      "5.2.6",
+      "5.1.3"
+    ],
+    [
+      "5.3.5",
+      "4.1.2"
+    ],
+    [
+      "5.3.5",
+      "5.3.1"
+    ],
+    [
+      "5.3.6",
+      "5.1.2"
+    ],
+    [
+      "1.1.4",
+      "1.3.1"
+    ],
+    [
+      "1.1.4",
+      "5.3.6"
+    ],
+    [
+      "2.1.3",
+      "3.1.2"
+    ],
+    [
+      "3.4.1",
+      "3.1.4"
+    ],
+    [
+      "4.2.1",
+      "3.1.3"
+    ],
+    [
+      "5.2.1",
+      "3.3.3"
+    ],
+    [
+      "1.1.3",
+      "1.1.7"
+    ],
+    [
+      "1.1.3",
+      "4.2.2"
+    ],
+    [
+      "1.2.1",
+      "1.3.2"
+    ],
+    [
+      "1.2.1",
+      "1.2.2"
+    ],
+    [
+      "1.3.4",
+      "2.1.4"
+    ],
+    [
+      "1.3.4",
+      "2.3.6"
+    ],
+    [
+      "2.2.4",
+      "3.2.5"
+    ],
+    [
+      "2.2.4",
+      "5.2.4"
+    ],
+    [
+      "3.3.2",
+      "3.3.6"
+    ],
+    [
+      "3.3.2",
+      "5.1.2"
+    ],
+    [
+      "4.1.3",
+      "5.3.4"
+    ],
+    [
+      "4.1.3",
+      "4.1.2"
+    ],
+    [
+      "4.3.1",
+      "3.3.3"
+    ],
+    [
+      "4.3.1",
+      "3.4.1"
+    ],
+    [
+      "5.3.3",
+      "4.2.1"
+    ],
+    [
+      "5.3.3",
+      "5.3.2"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "2",
+      "3"
+    ],
+    [
+      "3",
+      "4"
+    ],
+    [
+      "4",
+      "5"
+    ],
+    [
+      "5",
+      "1"
+    ],
+    [
+      "1.4",
+      "2.1"
+    ],
+    [
+      "2.3",
+      "3.1"
+    ],
+    [
+      "3.4",
+      "4.2"
+    ],
+    [
+      "4.1",
+      "3.3"
+    ],
+    [
+      "4.3",
+      "3.4"
+    ],
+    [
+      "5.1",
+      "2.1"
+    ],
+    [
+      "5.2",
+      "2.2"
+    ],
+    [
+      "5.3",
+      "4.1"
+    ],
+    [
+      "1.3",
+      "2.3"
+    ],
+    [
+      "1.2",
+      "4.2"
+    ],
+    [
+      "1.1",
+      "1.2"
+    ],
+    [
+      "3.2",
+      "3.1"
+    ],
+    [
+      "1.1",
+      "1.4"
     ]
   ]
 }

@@ -32,7 +32,7 @@
     <label><span>profondità</span><input id="imp-profondita" type="range" min="0" max="0.004" step="0.0001" value="0.0009" /></label>
     <label><span>velocità rotazione</span><input id="imp-velocita" type="range" min="0" max="2" step="0.05" value="0.45" /></label>
     <label><span>dimensione etichette</span><input id="imp-etichette" type="range" min="0.7" max="1.6" step="0.05" value="1" /></label>
-    <label class="spunta"><input id="imp-spine" type="checkbox" checked /><span>mostra spine e rametti</span></label>
+    <label class="spunta"><input id="imp-spine" type="checkbox" checked /><span>mostra spine e tessuto</span></label>
     <button id="imp-reset" type="button">ripristina</button>
   </section>
 
@@ -40,17 +40,21 @@
 
   <aside id="pannello" class="nascosto" aria-live="polite">
     <button id="chiudi" type="button" aria-label="Chiudi">×</button>
-    <nav id="percorso" aria-label="Percorso"></nav>
-    <h2 id="nome"></h2>
-    <div id="testo"></div>
-    <section id="sez-figli">
-      <h3>sottoargomenti</h3>
-      <div id="figli" class="chips"></div>
-    </section>
-    <section id="sez-link">
-      <h3>collegato a</h3>
-      <div id="collegati" class="chips"></div>
-    </section>
+    <header id="testata">
+      <nav id="percorso" aria-label="Percorso"></nav>
+      <h2 id="nome"></h2>
+    </header>
+    <div id="corpo">
+      <div id="testo"></div>
+      <section id="sez-figli">
+        <h3>sottoargomenti</h3>
+        <div id="figli" class="chips"></div>
+      </section>
+      <section id="sez-link">
+        <h3>collegato a</h3>
+        <div id="collegati" class="chips"></div>
+      </section>
+    </div>
   </aside>
 
   <script type="module" src="/src/main.js"></script>

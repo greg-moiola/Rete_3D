@@ -4,6 +4,40 @@ import * as THREE from 'three';
 const RAGGI = [0, 70, 44, 30, 22, 18, 14];
 // Dimensione dei nodi per livello (0 = radice)
 export const DIMENSIONI = [5, 2.6, 1.7, 1.25, 1, 0.9, 0.8];
+// Forma "cervello" vista di lato: lunghezza lungo x, altezza lungo y, i due emisferi lungo z.
+// Unione di ellissoidi (emisferi, lobi temporali, cervelletto, tronco encefalico). Non viene disegnato:
+// serve solo a dare la forma alla nuvola di nodi e di tessuto.
+const ELLISSOIDI = [
+  { c: [0.02, 0.12, 0.22], r: [0.95, 0.62, 0.42] },
+  { c: [0.02, 0.12, -0.22], r: [0.95, 0.62, 0.42] },
+  { c: [0.12, -0.3, 0.33], r: [0.5, 0.26, 0.28] },
+  { c: [0.12, -0.3, -0.33], r: [0.5, 0.26, 0.28] },
+  { c: [-0.62, -0.45, 0], r: [0.32, 0.22, 0.45] },
+  { c: [-0.15, -0.72, 0], r: [0.12, 0.35, 0.13] },
+];
+export function creaCervello(S) {
+  const dentro = (x, y, z) => ELLISSOIDI.some(({ c, r }) =>
+    ((x / S - c[0]) / r[0]) ** 2 + ((y / S - c[1]) / r[1]) ** 2 + ((z / S - c[2]) / r[2]) ** 2 <= 1);
+  // distanza dal centro al bordo lungo la direzione unitaria d = [x, y, z]
+  const raggio = (d) => {
+    let meglio = 0.2;
+    for (const { c, r } of ELLISSOIDI) {
+      let a = 0, b = 0, cc = 0;
+      for (let i = 0; i < 3; i++) {
+        a += (d[i] * d[i]) / (r[i] * r[i]);
+        b += (d[i] * c[i]) / (r[i] * r[i]);
+        cc += (c[i] * c[i]) / (r[i] * r[i]);
+      }
+      const disc = b * b - a * (cc - 1);
+      if (disc < 0) continue;
+      const t = (b + Math.sqrt(disc)) / a;
+      if (t > meglio) meglio = t;
+    }
+    return meglio * S;
+  };
+  return { S, dentro, raggio };
+}
+
 const ANGOLO_AUREO = Math.PI * (3 - Math.sqrt(5));
 
 export function rng(seme) {
@@ -102,6 +136,17 @@ export function costruisciGrafo(dati) {
   }
   posizionaFigli(radice);
 
+  // ---- deformazione: la nuvola di nodi prende la forma del cervello (le direzioni restano, cambia la distanza) ----
+  let rmax = 1;
+  for (const n of nodi) rmax = Math.max(rmax, n.pos.length());
+  const cervello = creaCervello(rmax * 1.08);
+  for (const n of nodi) {
+    const r = n.pos.length();
+    if (r < 1e-6) continue;
+    const d = n.pos.clone().divideScalar(r);
+    n.pos.copy(d).multiplyScalar((r / rmax) * cervello.raggio([d.x, d.y, d.z]) * 0.96);
+  }
+
   // ---- collegamenti trasversali ----
   const links = [];
   for (const [x, y] of dati.collegamenti || []) {
@@ -136,5 +181,5 @@ export function costruisciGrafo(dati) {
   let raggioTot = 40;
   for (const n of nodi) raggioTot = Math.max(raggioTot, n.pos.length());
 
-  return { radice, nodi, perId, archi, links, colori, raggioTot };
+  return { radice, nodi, perId, archi, links, colori, raggioTot, cervello };
 }

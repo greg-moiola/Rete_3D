@@ -36,7 +36,7 @@ document.title = dati.titolo ? `${dati.titolo} – rete di conoscenza 3D` : docu
 $('titolo-rete').textContent = dati.titolo ? `${dati.titolo} · rete di conoscenza` : 'Rete di conoscenza';
 
 const grafo = costruisciGrafo(dati);
-const { nodi, archi, radice, perId, raggioTot } = grafo;
+const { nodi, archi, radice, perId, raggioTot, cervello } = grafo;
 
 // generatore pseudo-casuale con seme fisso: la rete ha sempre lo stesso aspetto
 const rand = rng(90210);
@@ -117,6 +117,42 @@ const alone = texturaAlone();
   })));
 }
 
+// ------------------------------------------------------------------ tessuto neurale (disegna il volume del cervello)
+const gruppoTessuto = new THREE.Group();
+scena.add(gruppoTessuto);
+{
+  const S = cervello.S;
+  const puntoDentro = () => {
+    for (let i = 0; i < 60; i++) {
+      const p = new THREE.Vector3((rand() * 2 - 1) * S, (rand() * 1.9 - 1.1) * S, (rand() * 1.4 - 0.7) * S);
+      if (cervello.dentro(p.x, p.y, p.z)) return p;
+    }
+    return null;
+  };
+  const punti = [], fibre = [];
+  for (let i = 0; i < 2600; i++) { const p = puntoDentro(); if (p) punti.push(p.x, p.y, p.z); }
+  for (let i = 0; i < 1100; i++) {
+    const p = puntoDentro();
+    if (!p) continue;
+    const q = p.clone().addScaledVector(dirCasuale(), 8 + rand() * 18);
+    if (cervello.dentro(q.x, q.y, q.z)) fibre.push(p.x, p.y, p.z, q.x, q.y, q.z);
+  }
+  const gp = new THREE.BufferGeometry();
+  gp.setAttribute('position', new THREE.BufferAttribute(new Float32Array(punti), 3));
+  const pt = new THREE.Points(gp, new THREE.PointsMaterial({
+    size: 1.6, sizeAttenuation: false, map: alone, color: 0x6f86c4, transparent: true, opacity: 0.32,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  pt.frustumCulled = false;
+  const gf = new THREE.BufferGeometry();
+  gf.setAttribute('position', new THREE.BufferAttribute(new Float32Array(fibre), 3));
+  const lf = new THREE.LineSegments(gf, new THREE.LineBasicMaterial({
+    color: 0x5d74b8, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  lf.frustumCulled = false;
+  gruppoTessuto.add(pt, lf);
+}
+
 // ------------------------------------------------------------------ curve organiche (dendriti)
 function curvaOrganica(A, B, ampiezza, punti) {
   const dir = B.clone().sub(A);
@@ -158,10 +194,9 @@ for (const e of archi) {
 }
 
 // ------------------------------------------------------------------ assone decorativo (come nel neurone)
-const somma = new THREE.Vector3();
-radice.figli.forEach((f) => somma.add(f.pos));
-const dirAssone = somma.length() > raggioTot * 0.25 ? somma.clone().negate().normalize() : new THREE.Vector3(0, -1, 0);
-const fineAssone = dirAssone.clone().multiplyScalar(raggioTot * 0.95);
+// scende dal soma lungo il tronco encefalico, come il midollo spinale
+const dirAssone = new THREE.Vector3(-0.15, -1, 0.05).normalize();
+const fineAssone = dirAssone.clone().multiplyScalar(raggioTot * 1.1);
 const assone = { tipo: 'assone', colore: ORO.clone(), opBase: 0.5, k: 1, kBersaglio: 1 };
 assone.curva = curvaOrganica(new THREE.Vector3(), fineAssone, 0.05, 3);
 assone.linea = new THREE.Line(
@@ -389,7 +424,8 @@ function disegnaPannello(n) {
   riempiChips($('collegati'), $('sez-link'), [...n.collegati]);
 
   pannello.classList.remove('nascosto');
-  pannello.scrollTop = 0;
+  document.body.classList.add('pannello-aperto');
+  $('corpo').scrollTop = 0;
 }
 
 function riempiChips(contenitoreChips, sezione, lista) {
@@ -433,6 +469,7 @@ function deseleziona(chiudiHash = true) {
   selezionato = null;
   aggiornaEvidenza();
   pannello.classList.add('nascosto');
+  document.body.classList.remove('pannello-aperto');
   if (chiudiHash) history.replaceState(null, '', location.pathname + location.search);
   riprendiRotazione();
 }
@@ -507,6 +544,7 @@ function applicaImpostazioni() {
   controlli.autoRotateSpeed = imp.velocita;
   document.documentElement.style.setProperty('--scala-et', String(imp.etichette));
   gruppoDecor.visible = imp.spine;
+  gruppoTessuto.visible = imp.spine;
 }
 const cursori = [
   ['imp-bagliore', 'bagliore'], ['imp-spessore', 'spessore'], ['imp-punti', 'punti'],
@@ -599,7 +637,8 @@ addEventListener('resize', () => {
 });
 
 // ------------------------------------------------------------------ ciclo di animazione
-const soglieEtichetta = [Infinity, 560, 210, 115, 85, 65, 55, 45];
+// distanza massima dalla camera a cui compare l'etichetta: da lontano non se ne vede nessuna
+const soglieEtichetta = [220, 150, 95, 70, 55, 50, 45, 40];
 const orologio = new THREE.Clock();
 const base = new THREE.Color();
 const tmp = new THREE.Vector3();
