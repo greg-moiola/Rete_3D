@@ -140,11 +140,18 @@ export function costruisciGrafo(dati) {
   let rmax = 1;
   for (const n of nodi) rmax = Math.max(rmax, n.pos.length());
   const cervello = creaCervello(rmax * 1.08);
-  for (const n of nodi) {
+  // distanza dal centro, come frazione della distanza dal bordo: i punti principali stanno vicino al soma,
+  // gli argomenti più profondi stanno sulla superficie (la "corteccia"), che disegna il contorno del cervello
+  const FRAZIONI = [0, 0.4, 0.66, 0.88, 0.97, 0.97, 0.97, 0.97];
+  const sulCervello = (n) => {
     const r = n.pos.length();
-    if (r < 1e-6) continue;
+    if (r < 1e-6) return;
     const d = n.pos.clone().divideScalar(r);
-    n.pos.copy(d).multiplyScalar((0.42 + 0.58 * (r / rmax)) * cervello.raggio([d.x, d.y, d.z]) * 0.96);
+    n.pos.copy(d).multiplyScalar(n.frazione * cervello.raggio([d.x, d.y, d.z]) * 0.98);
+  };
+  for (const n of nodi) {
+    n.frazione = FRAZIONI[Math.min(n.livello, 7)] * (n.livello >= 3 ? 0.97 + rand() * 0.03 : 1);
+    sulCervello(n);
   }
 
   // ---- collegamenti trasversali ----
@@ -162,11 +169,11 @@ export function costruisciGrafo(dati) {
 
   // ---- piccola relazione per evitare sovrapposizioni ----
   const fissi = new Set([radice, ...radice.figli]);
-  for (let it = 0; it < 80; it++) {
+  for (let it = 0; it < 140; it++) {
     for (let i = 0; i < nodi.length; i++) {
       for (let j = i + 1; j < nodi.length; j++) {
         const A = nodi[i], B = nodi[j];
-        const minD = 9 + (DIMENSIONI[Math.min(A.livello, 6)] + DIMENSIONI[Math.min(B.livello, 6)]);
+        const minD = 9 + (DIMENSIONI[Math.min(A.livello, 6)] + DIMENSIONI[Math.min(B.livello, 6)]) + (A.livello >= 3 && B.livello >= 3 ? 14 : 0);
         const delta = B.pos.clone().sub(A.pos);
         const dist = delta.length() || 0.001;
         if (dist >= minD) continue;
@@ -175,6 +182,8 @@ export function costruisciGrafo(dati) {
         if (!fissi.has(A)) A.pos.sub(delta);
       }
     }
+    // dopo ogni spinta i nodi tornano sulla propria "fascia" del cervello
+    for (const n of nodi) if (!fissi.has(n)) sulCervello(n);
   }
 
   // raggio che contiene tutta la rete (serve per inquadrarla)

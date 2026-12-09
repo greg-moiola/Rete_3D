@@ -133,6 +133,33 @@ function curvaOrganica(A, B, ampiezza, punti) {
   return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
 }
 
+// ------------------------------------------------------------------ curve che seguono la superficie del cervello
+function curvaSuperficie(A, B) {
+  const rA = A.length(), rB = B.length();
+  if (rA < 1e-6 || rB < 1e-6) {
+    const medio = A.clone().add(B).multiplyScalar(0.5).addScaledVector(dirCasuale(), A.distanceTo(B) * 0.05);
+    return new THREE.CatmullRomCurve3([A.clone(), medio, B.clone()], false, 'centripetal');
+  }
+  const dA = A.clone().divideScalar(rA), dB = B.clone().divideScalar(rB);
+  const fA = rA / cervello.raggio([dA.x, dA.y, dA.z]);
+  const fB = rB / cervello.raggio([dB.x, dB.y, dB.z]);
+  const q = new THREE.Quaternion().setFromUnitVectors(dA, dB);
+  const angolo = 2 * Math.acos(Math.min(Math.abs(q.w), 1));
+  const passi = Math.min(Math.max(Math.round(angolo / 0.3), 2), 9);
+  const lung = A.distanceTo(B);
+  const pts = [A.clone()];
+  for (let k = 1; k <= passi; k++) {
+    const t = k / (passi + 1);
+    const dir = dA.clone().applyQuaternion(new THREE.Quaternion().slerp(q, t));
+    const R = cervello.raggio([dir.x, dir.y, dir.z]);
+    const p = dir.multiplyScalar((fA + (fB - fA) * t) * R);
+    p.addScaledVector(dirCasuale(), lung * 0.025);
+    pts.push(p);
+  }
+  pts.push(B.clone());
+  return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+}
+
 // ------------------------------------------------------------------ archi
 const gruppo = new THREE.Group();
 scena.add(gruppo);
@@ -141,12 +168,10 @@ const sorgenti = []; // tutto ciò che ha un livello di luminosità .k (archi)
 
 for (const e of archi) {
   const lung = e.a.pos.distanceTo(e.b.pos);
-  e.curva = e.tipo === 'link'
-    ? curvaOrganica(e.a.pos, e.b.pos, 0.2, 1)
-    : curvaOrganica(e.a.pos, e.b.pos, 0.07, 3);
+  e.curva = curvaSuperficie(e.a.pos, e.b.pos);
   e.lung = lung;
   e.colore = e.tipo === 'link' ? new THREE.Color(0xe9efff) : e.b.colore.clone();
-  e.opBase = e.tipo === 'link' ? 0.16 : [0, 0.95, 0.85, 0.75, 0.65, 0.6, 0.55][Math.min(e.b.livello, 6)];
+  e.opBase = e.tipo === 'link' ? 0.2 : [0, 0.95, 0.85, 0.75, 0.65, 0.6, 0.55][Math.min(e.b.livello, 6)];
   const geo = new THREE.BufferGeometry().setFromPoints(e.curva.getPoints(SEGMENTI));
   e.linea = new THREE.Line(geo, new THREE.LineBasicMaterial({
     color: e.colore, transparent: true, opacity: e.opBase, blending: THREE.AdditiveBlending, depthWrite: false,

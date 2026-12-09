@@ -274,7 +274,9 @@ html, body {
     overflow-y: auto;
   }
   body.pannello-aperto #impostazioni, body.schema-aperto #impostazioni { bottom: calc(52vh + 88px); max-height: calc(48vh - 150px); }
-  #schema { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52vh; border-right: 0; border-top: 1px solid var(--linea); }
+  #schema { top: 0; left: 0; right: 0; bottom: 0; width: auto; height: auto; border: 0; z-index: 30; background: rgba(5, 6, 14, 0.97); }
+  #schema-testa { padding-top: max(12px, env(safe-area-inset-top)); }
+  #schema-testa button { padding: 7px 11px; font-size: 0.72rem; }
   #schema.nascosto { transform: translateY(100%); }
   #suggerimento { display: none; }
 }
