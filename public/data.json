@@ -15,12 +15,36 @@
             {
               "id": "1.1.1",
               "titolo": "Big Bang e creazione dell'universo",
-              "testo": "Il modello del Big Bang descrive un universo che circa 13,8 miliardi di anni fa era estremamente caldo e denso e che da allora si espande e si raffredda. Le prove principali sono l'espansione osservata delle galassie, la radiazione cosmica di fondo e le abbondanze degli elementi leggeri. Il modello descrive l'evoluzione a partire da uno stato primordiale, ma non dice che cosa ci fosse «prima» né se ci sia stato un istante iniziale in senso stretto."
+              "testo": "Il modello del Big Bang descrive un universo che circa 13,8 miliardi di anni fa era estremamente caldo e denso e che da allora si espande e si raffredda. Le prove principali sono l'espansione osservata delle galassie, la radiazione cosmica di fondo e le abbondanze degli elementi leggeri. Il modello descrive l'evoluzione a partire da uno stato primordiale, ma non dice che cosa ci fosse «prima» né se ci sia stato un istante iniziale in senso stretto.",
+              "figli": [
+                {
+                  "id": "1.1.1.1",
+                  "titolo": "Radiazione cosmica di fondo",
+                  "testo": "Luce antichissima rilasciata circa 380.000 anni dopo il Big Bang, quando l'universo diventò trasparente, oggi osservabile come microonde a circa 2,7 kelvin. Le sue minime variazioni di temperatura mostrano i semi delle galassie. È una delle prove principali del modello."
+                },
+                {
+                  "id": "1.1.1.2",
+                  "titolo": "Inflazione cosmica",
+                  "testo": "Ipotesi di un'espansione velocissima nella primissima frazione di secondo. Spiegherebbe perché l'universo è così omogeneo e quasi piatto, e darebbe origine alle fluttuazioni quantistiche che hanno formato le strutture. È un'ipotesi ben sostenuta ma non ancora confermata in modo diretto."
+                }
+              ]
             },
             {
               "id": "1.1.2",
               "titolo": "Relatività generale (1915)",
-              "testo": "Einstein la completò nel novembre 1915: la gravità non è una forza che agisce a distanza, ma l'effetto della curvatura dello spazio-tempo prodotta da massa ed energia. Le equazioni di campo legano la geometria a ciò che contiene. Ha previsto la deflessione della luce, le onde gravitazionali e i buchi neri, tutti confermati da osservazioni, ed è alla base della cosmologia moderna."
+              "testo": "Einstein la completò nel novembre 1915: la gravità non è una forza che agisce a distanza, ma l'effetto della curvatura dello spazio-tempo prodotta da massa ed energia. Le equazioni di campo legano la geometria a ciò che contiene. Ha previsto la deflessione della luce, le onde gravitazionali e i buchi neri, tutti confermati da osservazioni, ed è alla base della cosmologia moderna.",
+              "figli": [
+                {
+                  "id": "1.1.2.1",
+                  "titolo": "Onde gravitazionali",
+                  "testo": "Increspature dello spazio-tempo prodotte da masse in forte accelerazione, come la fusione di buchi neri. Previste da Einstein, sono state rilevate per la prima volta nel 2015 dall'osservatorio LIGO. Aprono un modo nuovo di osservare l'universo, oltre la luce."
+                },
+                {
+                  "id": "1.1.2.2",
+                  "titolo": "Lente gravitazionale",
+                  "testo": "La massa curva la traiettoria della luce, quindi un ammasso di galassie può deformare e ingrandire le immagini degli oggetti dietro di sé. Fu una delle prime conferme della relatività generale, con l'eclissi del 1919. Oggi serve anche a mappare la materia oscura."
+                }
+              ]
             },
             {
               "id": "1.1.3",
@@ -62,7 +86,19 @@
             {
               "id": "1.2.2",
               "titolo": "Osservatore quantistico",
-              "testo": "Nella meccanica quantistica la misura sembra avere un ruolo speciale, e da qui nasce la domanda su che cosa conti come osservatore. Nell'interpretazione di Copenaghen è la misura a dare un esito, mentre nella interpretazione a molti mondi non c'è alcun collasso. In genere l'osservatore non deve essere cosciente: basta un'interazione che lasci un'informazione registrata. Il tema resta molto discusso."
+              "testo": "Nella meccanica quantistica la misura sembra avere un ruolo speciale, e da qui nasce la domanda su che cosa conti come osservatore. Nell'interpretazione di Copenaghen è la misura a dare un esito, mentre nella interpretazione a molti mondi non c'è alcun collasso. In genere l'osservatore non deve essere cosciente: basta un'interazione che lasci un'informazione registrata. Il tema resta molto discusso.",
+              "figli": [
+                {
+                  "id": "1.2.2.1",
+                  "titolo": "Interpretazione di Copenaghen",
+                  "testo": "Sviluppata da Bohr e Heisenberg: la funzione d'onda dà probabilità e la misura produce un esito definito. La teoria non dice che cosa accada prima della misura, ma solo che cosa aspettarsi. È la lettura più insegnata, ma lascia aperto il problema della misura."
+                },
+                {
+                  "id": "1.2.2.2",
+                  "titolo": "Molti mondi",
+                  "testo": "Proposta da Hugh Everett nel 1957: non c'è alcun collasso e a ogni misura tutti gli esiti possibili si realizzano in rami diversi dell'universo. Elimina il ruolo speciale dell'osservatore al prezzo di un numero enorme di rami. Resta un'interpretazione, senza test che la distinguano dalle altre."
+                }
+              ]
             },
             {
               "id": "1.2.3",
@@ -104,7 +140,19 @@
             {
               "id": "1.3.3",
               "titolo": "Shannon information",
-              "testo": "Nel 1948 Claude Shannon definì la quantità di informazione di un messaggio in base alla sua improbabilità: un evento sorprendente porta più informazione di uno scontato. L'unità è il bit, e l'entropia di Shannon misura l'incertezza media di una sorgente. La teoria fissa i limiti della compressione e della comunicazione affidabile ed è alla base delle telecomunicazioni digitali."
+              "testo": "Nel 1948 Claude Shannon definì la quantità di informazione di un messaggio in base alla sua improbabilità: un evento sorprendente porta più informazione di uno scontato. L'unità è il bit, e l'entropia di Shannon misura l'incertezza media di una sorgente. La teoria fissa i limiti della compressione e della comunicazione affidabile ed è alla base delle telecomunicazioni digitali.",
+              "figli": [
+                {
+                  "id": "1.3.3.1",
+                  "titolo": "Teoria della compressione",
+                  "testo": "Shannon mostrò che un messaggio non si può comprimere oltre il suo contenuto informativo medio, cioè la sua entropia. Per questo i testi ripetitivi si comprimono bene e i dati casuali no. È la base di formati come ZIP."
+                },
+                {
+                  "id": "1.3.3.2",
+                  "titolo": "Informazione mutua",
+                  "testo": "Misura quanta informazione su una variabile si ottiene conoscendone un'altra. È zero se sono indipendenti e cresce con la loro dipendenza. Si usa in neuroscienze, genetica e apprendimento automatico per quantificare i legami tra segnali."
+                }
+              ]
             },
             {
               "id": "1.3.4",
@@ -136,7 +184,19 @@
             {
               "id": "1.4.2",
               "titolo": "Caos deterministico",
-              "testo": "Un sistema caotico segue regole precise, senza alcun caso, ma è così sensibile alle condizioni iniziali che differenze minime si amplificano in modo esponenziale. Il risultato è che a lungo termine è imprevedibile nella pratica pur essendo deterministico in linea di principio. È il celebre effetto farfalla, scoperto da Edward Lorenz studiando modelli meteorologici."
+              "testo": "Un sistema caotico segue regole precise, senza alcun caso, ma è così sensibile alle condizioni iniziali che differenze minime si amplificano in modo esponenziale. Il risultato è che a lungo termine è imprevedibile nella pratica pur essendo deterministico in linea di principio. È il celebre effetto farfalla, scoperto da Edward Lorenz studiando modelli meteorologici.",
+              "figli": [
+                {
+                  "id": "1.4.2.1",
+                  "titolo": "Effetto farfalla",
+                  "testo": "Immagine usata da Lorenz: il battito d'ali di una farfalla può, in linea di principio, modificare il tempo atmosferico a settimane di distanza. Non significa che piccole cause abbiano sempre grandi effetti, ma che nei sistemi caotici gli errori minimi si amplificano. Spiega i limiti delle previsioni meteo a lungo termine."
+                },
+                {
+                  "id": "1.4.2.2",
+                  "titolo": "Esponente di Lyapunov",
+                  "testo": "Misura la velocità con cui due traiettorie vicine si allontanano in un sistema. Se è positivo il sistema è caotico, e il suo inverso dà il tempo entro cui le previsioni restano affidabili. È lo strumento standard per riconoscere il caos."
+                }
+              ]
             },
             {
               "id": "1.4.3",
@@ -175,7 +235,19 @@
             {
               "id": "2.1.1",
               "titolo": "Sistemi complessi adattivi",
-              "testo": "Sono sistemi composti da molti agenti che interagiscono e cambiano comportamento in base all'esperienza: ecosistemi, sistema immunitario, mercati, cervello. Non hanno un controllo centrale e mostrano comportamenti collettivi che non si leggono nelle singole parti. L'espressione è legata agli studi del Santa Fe Institute. Si adattano di continuo, e questo li rende difficili da prevedere."
+              "testo": "Sono sistemi composti da molti agenti che interagiscono e cambiano comportamento in base all'esperienza: ecosistemi, sistema immunitario, mercati, cervello. Non hanno un controllo centrale e mostrano comportamenti collettivi che non si leggono nelle singole parti. L'espressione è legata agli studi del Santa Fe Institute. Si adattano di continuo, e questo li rende difficili da prevedere.",
+              "figli": [
+                {
+                  "id": "2.1.1.1",
+                  "titolo": "Sistema immunitario",
+                  "testo": "Esempio di sistema complesso adattivo: milioni di cellule senza coordinamento centrale riconoscono agenti nuovi, li combattono e conservano memoria. Funziona per variazione e selezione di cloni, come una piccola evoluzione dentro il corpo. Anche i suoi errori, come le allergie, nascono da questa dinamica."
+                },
+                {
+                  "id": "2.1.1.2",
+                  "titolo": "Intelligenza collettiva",
+                  "testo": "Formiche, api e stormi risolvono problemi complessi senza capi, con regole locali semplici e comunicazione indiretta. Le tracce di feromoni, per esempio, fanno emergere i percorsi più brevi. Hanno ispirato algoritmi di ottimizzazione e studi sulle decisioni di gruppo."
+                }
+              ]
             },
             {
               "id": "2.1.2",
@@ -212,7 +284,19 @@
             {
               "id": "2.2.1",
               "titolo": "Selezione naturale",
-              "testo": "Teorizzata da Darwin e Wallace: in una popolazione gli individui differiscono, alcuni tratti sono ereditabili e chi ha caratteristiche più adatte all'ambiente lascia in media più discendenti. Col tempo quelle caratteristiche si diffondono. La variazione è casuale, la selezione no, e il processo non ha una direzione o un fine prestabiliti."
+              "testo": "Teorizzata da Darwin e Wallace: in una popolazione gli individui differiscono, alcuni tratti sono ereditabili e chi ha caratteristiche più adatte all'ambiente lascia in media più discendenti. Col tempo quelle caratteristiche si diffondono. La variazione è casuale, la selezione no, e il processo non ha una direzione o un fine prestabiliti.",
+              "figli": [
+                {
+                  "id": "2.2.1.1",
+                  "titolo": "Deriva genetica",
+                  "testo": "Variazione casuale delle frequenze dei geni da una generazione all'altra, più forte nelle popolazioni piccole. Non dipende dall'utilità dei tratti, ma dal caso. Insieme alla selezione naturale è uno dei motori dell'evoluzione."
+                },
+                {
+                  "id": "2.2.1.2",
+                  "titolo": "Fitness e adattamento",
+                  "testo": "In biologia la fitness è il contributo medio di un tratto o di un genotipo alle generazioni successive. Non vuol dire forza, ma successo riproduttivo in un certo ambiente. Cambiando l'ambiente, cambia ciò che è adatto."
+                }
+              ]
             },
             {
               "id": "2.2.2",
@@ -249,7 +333,19 @@
             {
               "id": "2.3.1",
               "titolo": "Free energy principle (Friston)",
-              "testo": "Formulato dal neuroscienziato Karl Friston, afferma che i sistemi viventi agiscono per minimizzare l'energia libera variazionale, una quantità che limita la «sorpresa» delle loro osservazioni. In pratica un organismo mantiene i propri stati vitali restando in condizioni che si aspetta. Il principio è molto ambizioso, ma si discute il suo valore empirico: per alcuni è più un quadro matematico che una teoria testabile."
+              "testo": "Formulato dal neuroscienziato Karl Friston, afferma che i sistemi viventi agiscono per minimizzare l'energia libera variazionale, una quantità che limita la «sorpresa» delle loro osservazioni. In pratica un organismo mantiene i propri stati vitali restando in condizioni che si aspetta. Il principio è molto ambizioso, ma si discute il suo valore empirico: per alcuni è più un quadro matematico che una teoria testabile.",
+              "figli": [
+                {
+                  "id": "2.3.1.1",
+                  "titolo": "Markov blanket",
+                  "testo": "Concetto statistico usato da Friston per definire il confine di un sistema: separa gli stati interni da quelli esterni, lasciando passare solo gli stati sensoriali e di azione. Così una cellula o un cervello si possono descrivere come sistemi distinti dal loro ambiente. L'uso di questo concetto in biologia è discusso."
+                },
+                {
+                  "id": "2.3.1.2",
+                  "titolo": "Energia libera variazionale",
+                  "testo": "Grandezza matematica che fornisce un limite superiore alla sorpresa. Minimizzarla equivale a rendere il proprio modello interno il più accurato possibile rispetto ai dati. Viene dalla statistica bayesiana ed è la base tecnica del principio di Friston."
+                }
+              ]
             },
             {
               "id": "2.3.2",
@@ -293,7 +389,19 @@
             {
               "id": "3.1.1",
               "titolo": "Cervello predittivo",
-              "testo": "Secondo questa ipotesi il cervello è organizzato in livelli gerarchici: quelli superiori inviano previsioni verso il basso, quelli inferiori restituiscono ciò che la previsione non spiega. Quindi gran parte di ciò che percepiamo viene da ciò che ci aspettiamo. Tra i nomi associati ci sono Helmholtz, Rao e Ballard, Friston, Clark e Hohwy. È un quadro generale, con prove a favore e punti ancora aperti."
+              "testo": "Secondo questa ipotesi il cervello è organizzato in livelli gerarchici: quelli superiori inviano previsioni verso il basso, quelli inferiori restituiscono ciò che la previsione non spiega. Quindi gran parte di ciò che percepiamo viene da ciò che ci aspettiamo. Tra i nomi associati ci sono Helmholtz, Rao e Ballard, Friston, Clark e Hohwy. È un quadro generale, con prove a favore e punti ancora aperti.",
+              "figli": [
+                {
+                  "id": "3.1.1.1",
+                  "titolo": "Modelli gerarchici",
+                  "testo": "Il cervello predittivo organizza le previsioni in livelli: quelli bassi trattano dettagli rapidi (bordi, suoni), quelli alti schemi lenti e astratti (oggetti, intenzioni). Ogni livello prevede quello sotto e viene corretto dagli errori. Una struttura simile si ritrova nella corteccia visiva."
+                },
+                {
+                  "id": "3.1.1.2",
+                  "titolo": "Priori e credenze",
+                  "testo": "Nel cervello predittivo le aspettative formate dall'esperienza fungono da probabilità a priori e orientano ciò che percepiamo. Per questo vediamo facce nelle nuvole e interpretiamo i suoni ambigui secondo ciò che ci aspettiamo. I priori si aggiornano con nuove prove, ma lentamente."
+                }
+              ]
             },
             {
               "id": "3.1.2",
@@ -330,7 +438,19 @@
             {
               "id": "3.2.1",
               "titolo": "Plasticità neurale",
-              "testo": "È la capacità del cervello di modificare le proprie connessioni in base all'esperienza. Alla base dell'apprendimento c'è il rafforzamento delle sinapsi usate spesso, riassunto nella frase «i neuroni che si attivano insieme si collegano» (regola di Hebb). È più marcata nell'infanzia, ma dura tutta la vita e permette anche un recupero parziale dopo lesioni."
+              "testo": "È la capacità del cervello di modificare le proprie connessioni in base all'esperienza. Alla base dell'apprendimento c'è il rafforzamento delle sinapsi usate spesso, riassunto nella frase «i neuroni che si attivano insieme si collegano» (regola di Hebb). È più marcata nell'infanzia, ma dura tutta la vita e permette anche un recupero parziale dopo lesioni.",
+              "figli": [
+                {
+                  "id": "3.2.1.1",
+                  "titolo": "Potenziamento a lungo termine",
+                  "testo": "Rafforzamento duraturo di una sinapsi dopo ripetute attivazioni ravvicinate. È uno dei meccanismi cellulari più studiati alla base di apprendimento e memoria, in particolare nell'ippocampo. Realizza concretamente l'idea di Hebb."
+                },
+                {
+                  "id": "3.2.1.2",
+                  "titolo": "Periodi critici",
+                  "testo": "Finestre di tempo, soprattutto nell'infanzia, in cui il cervello è particolarmente sensibile a certi stimoli, come la visione o il linguaggio. Se lo stimolo manca, certe capacità si sviluppano con difficoltà. La plasticità però non scompare del tutto da adulti."
+                }
+              ]
             },
             {
               "id": "3.2.2",
@@ -340,7 +460,19 @@
             {
               "id": "3.2.3",
               "titolo": "Attenzione e memoria",
-              "testo": "Il cervello riceve molta più informazione di quella che può elaborare, e l'attenzione seleziona che cosa passa. La memoria funziona a più livelli: di lavoro (pochi elementi per pochi secondi), episodica (eventi vissuti), semantica (fatti) e procedurale (abilità). Ricordare non è consultare un archivio: ogni ricordo viene ricostruito e può cambiare."
+              "testo": "Il cervello riceve molta più informazione di quella che può elaborare, e l'attenzione seleziona che cosa passa. La memoria funziona a più livelli: di lavoro (pochi elementi per pochi secondi), episodica (eventi vissuti), semantica (fatti) e procedurale (abilità). Ricordare non è consultare un archivio: ogni ricordo viene ricostruito e può cambiare.",
+              "figli": [
+                {
+                  "id": "3.2.3.1",
+                  "titolo": "Memoria di lavoro",
+                  "testo": "Sistema che mantiene e manipola per pochi secondi poche informazioni, utile per ragionare, seguire un discorso o fare un calcolo a mente. Ha capacità limitata, di pochi elementi. Dipende molto dalla corteccia prefrontale."
+                },
+                {
+                  "id": "3.2.3.2",
+                  "titolo": "Ricostruzione dei ricordi",
+                  "testo": "Ricordare non significa rileggere un archivio: ogni volta il ricordo viene ricostruito e può essere modificato. Gli studi di Elizabeth Loftus mostrano come domande suggestive alterino le testimonianze. Per questo un ricordo vivido non è per forza accurato."
+                }
+              ]
             },
             {
               "id": "3.2.4",
@@ -382,7 +514,19 @@
             {
               "id": "3.3.4",
               "titolo": "Limiti della razionalità",
-              "testo": "Herbert Simon parlò di razionalità limitata: decidiamo con tempo, informazioni e capacità di calcolo finiti, quindi cerchiamo soluzioni «abbastanza buone». Kahneman distingue un pensiero veloce e intuitivo da uno lento e deliberato. I limiti non sono solo difetti: insieme ai bias, questa visione descrive meglio come si decide davvero."
+              "testo": "Herbert Simon parlò di razionalità limitata: decidiamo con tempo, informazioni e capacità di calcolo finiti, quindi cerchiamo soluzioni «abbastanza buone». Kahneman distingue un pensiero veloce e intuitivo da uno lento e deliberato. I limiti non sono solo difetti: insieme ai bias, questa visione descrive meglio come si decide davvero.",
+              "figli": [
+                {
+                  "id": "3.3.4.1",
+                  "titolo": "Razionalità limitata",
+                  "testo": "Concetto di Herbert Simon: decidiamo con informazioni, tempo e capacità incompleti, quindi ci accontentiamo di soluzioni sufficienti (satisficing) invece di cercare l'ottimo. Non è un difetto ma una strategia adatta a risorse finite. Si applica a economia, organizzazioni e intelligenza artificiale."
+                },
+                {
+                  "id": "3.3.4.2",
+                  "titolo": "Sistema 1 e sistema 2",
+                  "testo": "Distinzione resa popolare da Kahneman: il sistema 1 è rapido, automatico e intuitivo, il sistema 2 è lento, deliberato e faticoso. Molti bias nascono quando il primo risponde al posto del secondo. È una semplificazione utile più che una divisione anatomica."
+                }
+              ]
             },
             {
               "id": "3.3.5",
@@ -409,7 +553,19 @@
             {
               "id": "3.4.2",
               "titolo": "Problema difficile della coscienza",
-              "testo": "L'espressione è di David Chalmers (1995): spiegare le funzioni del cervello (attenzione, memoria, resoconto verbale) è un problema «facile» rispetto a chiedersi perché tutto ciò si accompagni a un'esperienza soggettiva, cioè a «come ci si sente». Alcuni pensano che serva una spiegazione nuova, altri, come Dennett, che il problema sia mal posto. È una delle questioni aperte più discusse."
+              "testo": "L'espressione è di David Chalmers (1995): spiegare le funzioni del cervello (attenzione, memoria, resoconto verbale) è un problema «facile» rispetto a chiedersi perché tutto ciò si accompagni a un'esperienza soggettiva, cioè a «come ci si sente». Alcuni pensano che serva una spiegazione nuova, altri, come Dennett, che il problema sia mal posto. È una delle questioni aperte più discusse.",
+              "figli": [
+                {
+                  "id": "3.4.2.1",
+                  "titolo": "Qualia",
+                  "testo": "Sono gli aspetti soggettivi dell'esperienza: com'è vedere il rosso o sentire un dolore. Sono al centro del problema difficile perché sembrano sfuggire a una descrizione puramente fisica. Dennett sostiene che l'idea stessa di qualia sia confusa."
+                },
+                {
+                  "id": "3.4.2.2",
+                  "titolo": "Zombie filosofico",
+                  "testo": "Esperimento mentale di Chalmers: un essere identico a noi nel comportamento e nel cervello ma privo di esperienza interna. Se è concepibile, secondo l'autore, la coscienza non si riduce alla fisica. Molti filosofi ritengono invece che non lo sia davvero."
+                }
+              ]
             },
             {
               "id": "3.4.3",
@@ -448,7 +604,19 @@
             {
               "id": "4.1.1",
               "titolo": "Karl Popper – falsificabilità",
-              "testo": "Per Popper una teoria è scientifica se può essere smentita da un'osservazione possibile: se nulla potrebbe confutarla, non è scienza. Le teorie non si dimostrano mai vere, ma resistono finché non vengono falsificate. Il criterio serve a distinguere scienza e pseudoscienza. È stato criticato perché nella pratica le teorie vengono spesso salvate con ipotesi aggiuntive."
+              "testo": "Per Popper una teoria è scientifica se può essere smentita da un'osservazione possibile: se nulla potrebbe confutarla, non è scienza. Le teorie non si dimostrano mai vere, ma resistono finché non vengono falsificate. Il criterio serve a distinguere scienza e pseudoscienza. È stato criticato perché nella pratica le teorie vengono spesso salvate con ipotesi aggiuntive.",
+              "figli": [
+                {
+                  "id": "4.1.1.1",
+                  "titolo": "Demarcazione tra scienza e pseudoscienza",
+                  "testo": "Il problema di distinguere teorie scientifiche e non scientifiche. Per Popper il criterio è la falsificabilità: psicoanalisi e astrologia, per esempio, spiegano tutto e quindi non sono confutabili. Oggi il criterio si usa con più sfumature."
+                },
+                {
+                  "id": "4.1.1.2",
+                  "titolo": "Congetture e confutazioni",
+                  "testo": "Titolo di un libro di Popper (1963): la scienza progredisce proponendo ipotesi audaci e cercando di smentirle. Le idee sopravvivono solo finché resistono ai tentativi di confutazione. Ha un forte parallelo con la selezione naturale."
+                }
+              ]
             },
             {
               "id": "4.1.2",
@@ -463,7 +631,19 @@
             {
               "id": "4.1.4",
               "titolo": "Bayesian reasoning",
-              "testo": "Il teorema di Bayes dice come aggiornare la fiducia in un'ipotesi alla luce di nuove prove: si parte da una probabilità iniziale (prior), la si combina con quanto le prove sono probabili sotto l'ipotesi e si ottiene una probabilità aggiornata. È un modello di ragionamento razionale in condizioni di incertezza e si usa ovunque, dalla medicina all'intelligenza artificiale. Molti lo considerano il cuore del cervello predittivo."
+              "testo": "Il teorema di Bayes dice come aggiornare la fiducia in un'ipotesi alla luce di nuove prove: si parte da una probabilità iniziale (prior), la si combina con quanto le prove sono probabili sotto l'ipotesi e si ottiene una probabilità aggiornata. È un modello di ragionamento razionale in condizioni di incertezza e si usa ovunque, dalla medicina all'intelligenza artificiale. Molti lo considerano il cuore del cervello predittivo.",
+              "figli": [
+                {
+                  "id": "4.1.4.1",
+                  "titolo": "Probabilità a priori",
+                  "testo": "In Bayes è la fiducia in un'ipotesi prima di vedere nuove prove. Ignorarla porta a errori come la fallacia del tasso di base: un test molto accurato su una malattia rara dà comunque molti falsi positivi. Scegliere i priori è anche uno dei punti più dibattuti del metodo."
+                },
+                {
+                  "id": "4.1.4.2",
+                  "titolo": "Aggiornamento delle credenze",
+                  "testo": "Con ogni nuova prova la probabilità di un'ipotesi viene corretta secondo il teorema di Bayes: più la prova è sorprendente sotto le alternative, più sposta la fiducia. Ripetuto nel tempo, porta persone con priori diversi ad avvicinarsi. È un modello di come cambiare idea in modo razionale."
+                }
+              ]
             },
             {
               "id": "4.1.5",
@@ -485,7 +665,19 @@
             {
               "id": "4.2.1",
               "titolo": "Realismo vs costruttivismo",
-              "testo": "Per il realismo esiste un mondo indipendente da noi, e le buone teorie ne descrivono almeno in parte la struttura. Per il costruttivismo ciò che chiamiamo conoscenza è plasmato dalle nostre categorie, dal linguaggio e dalla società. Le posizioni vanno da un estremo all'altro con molte vie di mezzo, come il realismo critico, che ammette un mondo reale ma conoscibile solo attraverso modelli."
+              "testo": "Per il realismo esiste un mondo indipendente da noi, e le buone teorie ne descrivono almeno in parte la struttura. Per il costruttivismo ciò che chiamiamo conoscenza è plasmato dalle nostre categorie, dal linguaggio e dalla società. Le posizioni vanno da un estremo all'altro con molte vie di mezzo, come il realismo critico, che ammette un mondo reale ma conoscibile solo attraverso modelli.",
+              "figli": [
+                {
+                  "id": "4.2.1.1",
+                  "titolo": "Realismo scientifico",
+                  "testo": "Posizione per cui le teorie scientifiche mature descrivono in buona parte il mondo reale, comprese le entità non osservabili come gli elettroni. L'argomento principale è il loro successo predittivo. Gli oppositori ricordano che molte teorie del passato, un tempo di successo, sono state abbandonate."
+                },
+                {
+                  "id": "4.2.1.2",
+                  "titolo": "Costruttivismo radicale",
+                  "testo": "Sostenuto da Ernst von Glasersfeld e altri: la conoscenza non rispecchia il mondo ma è costruita dal soggetto per orientarsi, e vale se funziona. Non nega che esista una realtà, ma che si possa confrontare direttamente con essa il nostro modello. Ha influenzato psicologia e pedagogia."
+                }
+              ]
             },
             {
               "id": "4.2.2",
@@ -556,7 +748,19 @@
             {
               "id": "5.1.1",
               "titolo": "Network theory",
-              "testo": "Descrive i sistemi come nodi collegati da legami e studia come la forma della rete determini ciò che vi accade. Alcuni risultati noti: il fenomeno del «mondo piccolo» (pochi passaggi collegano due persone qualsiasi), le reti senza scala con pochi hub molto connessi e la forza dei legami deboli di Granovetter, che portano informazioni nuove. Vale per reti sociali, cervello, internet e cellule."
+              "testo": "Descrive i sistemi come nodi collegati da legami e studia come la forma della rete determini ciò che vi accade. Alcuni risultati noti: il fenomeno del «mondo piccolo» (pochi passaggi collegano due persone qualsiasi), le reti senza scala con pochi hub molto connessi e la forza dei legami deboli di Granovetter, che portano informazioni nuove. Vale per reti sociali, cervello, internet e cellule.",
+              "figli": [
+                {
+                  "id": "5.1.1.1",
+                  "titolo": "Mondo piccolo",
+                  "testo": "Nelle reti sociali bastano pochi passaggi per collegare due persone qualsiasi: gli esperimenti di Milgram negli anni Sessanta parlavano di circa sei. Il modello di Watts e Strogatz mostra che bastano pochi collegamenti a lunga distanza per accorciare molto i percorsi. Spiega la rapidità con cui si diffondono notizie e malattie."
+                },
+                {
+                  "id": "5.1.1.2",
+                  "titolo": "Reti senza scala",
+                  "testo": "Reti in cui pochi nodi, gli hub, hanno moltissimi collegamenti e la maggior parte ne ha pochi. Nascono quando i nuovi nodi si legano di preferenza a quelli già molto connessi (modello di Barabási e Albert). Sono robuste ai guasti casuali ma vulnerabili agli attacchi agli hub."
+                }
+              ]
             },
             {
               "id": "5.1.2",
@@ -598,7 +802,19 @@
             {
               "id": "5.2.2",
               "titolo": "Cooperazione",
-              "testo": "Dal punto di vista evolutivo sorprende, perché chi coopera rischia di essere sfruttato. Le spiegazioni principali sono la selezione di parentela (aiutare chi condivide i geni), l'altruismo reciproco (aiuto oggi, restituito domani), la reputazione e la punizione dei furbi. Nel dilemma del prigioniero ripetuto, studiato da Robert Axelrod, strategie semplici e reciproche come «occhio per occhio» funzionano bene."
+              "testo": "Dal punto di vista evolutivo sorprende, perché chi coopera rischia di essere sfruttato. Le spiegazioni principali sono la selezione di parentela (aiutare chi condivide i geni), l'altruismo reciproco (aiuto oggi, restituito domani), la reputazione e la punizione dei furbi. Nel dilemma del prigioniero ripetuto, studiato da Robert Axelrod, strategie semplici e reciproche come «occhio per occhio» funzionano bene.",
+              "figli": [
+                {
+                  "id": "5.2.2.1",
+                  "titolo": "Altruismo reciproco",
+                  "testo": "Teorizzato da Robert Trivers: aiutare oggi chi ci aiuterà domani può convenire anche tra non parenti, se gli incontri si ripetono. Richiede memoria e riconoscimento di chi ha ricambiato. Reputazione e punizione dei furbi lo rendono stabile."
+                },
+                {
+                  "id": "5.2.2.2",
+                  "titolo": "Selezione di parentela",
+                  "testo": "Idea di William Hamilton: un gene che favorisce l'aiuto verso i parenti può diffondersi, perché i parenti ne condividono copie. L'aiuto conviene quando il beneficio per il parente, pesato dal grado di parentela, supera il costo. Spiega, per esempio, la cooperazione negli insetti sociali."
+                }
+              ]
             },
             {
               "id": "5.2.3",
@@ -630,12 +846,36 @@
             {
               "id": "5.3.1",
               "titolo": "Illuminismo",
-              "testo": "Movimento europeo del Settecento che mise al centro la ragione, la scienza e la critica dell'autorità e della tradizione. Kant lo riassunse con l'invito «osa sapere». Ha dato forma ai diritti individuali, alla tolleranza e alla separazione dei poteri e ha favorito la rivoluzione scientifica e industriale. È stato criticato per l'eccesso di fiducia nella ragione e per la cecità verso colonialismo e schiavitù."
+              "testo": "Movimento europeo del Settecento che mise al centro la ragione, la scienza e la critica dell'autorità e della tradizione. Kant lo riassunse con l'invito «osa sapere». Ha dato forma ai diritti individuali, alla tolleranza e alla separazione dei poteri e ha favorito la rivoluzione scientifica e industriale. È stato criticato per l'eccesso di fiducia nella ragione e per la cecità verso colonialismo e schiavitù.",
+              "figli": [
+                {
+                  "id": "5.3.1.1",
+                  "titolo": "Kant e «osa sapere»",
+                  "testo": "Nel saggio del 1784 sull'Illuminismo Kant definì l'uscita dell'uomo da una minorità che egli stesso si è imposto, e invitò a servirsi del proprio intelletto. È la sintesi del programma illuminista. Va letto insieme alla sua critica dei limiti della ragione."
+                },
+                {
+                  "id": "5.3.1.2",
+                  "titolo": "Diritti e tolleranza",
+                  "testo": "Autori come Locke, Voltaire e Beccaria sostennero i diritti individuali, la libertà di pensiero e di religione e la limitazione del potere. Queste idee hanno ispirato le dichiarazioni dei diritti e le costituzioni moderne. Restano un riferimento per il dibattito pubblico."
+                }
+              ]
             },
             {
               "id": "5.3.2",
               "titolo": "Nichilismo",
-              "testo": "Ritiene che valori, senso e verità non abbiano un fondamento oggettivo. Nietzsche lo collega alla «morte di Dio»: se crolla il fondamento religioso, i valori tradizionali perdono forza, con il rischio del vuoto. Per lui andava attraversato, non subìto, creando nuovi valori. Dostoevskij e Turgenev lo hanno raccontato nella letteratura, e il tema è ancora attuale."
+              "testo": "Ritiene che valori, senso e verità non abbiano un fondamento oggettivo. Nietzsche lo collega alla «morte di Dio»: se crolla il fondamento religioso, i valori tradizionali perdono forza, con il rischio del vuoto. Per lui andava attraversato, non subìto, creando nuovi valori. Dostoevskij e Turgenev lo hanno raccontato nella letteratura, e il tema è ancora attuale.",
+              "figli": [
+                {
+                  "id": "5.3.2.1",
+                  "titolo": "Nietzsche e la morte di Dio",
+                  "testo": "La formula, nella Gaia scienza (1882), descrive la perdita di credibilità del fondamento religioso dei valori nella cultura europea. Non è una dichiarazione di ateismo ma una diagnosi di crisi. Nietzsche proponeva di creare nuovi valori invece di cadere nel vuoto."
+                },
+                {
+                  "id": "5.3.2.2",
+                  "titolo": "Esistenzialismo",
+                  "testo": "Corrente del Novecento (Sartre, Camus, Beauvoir) che parte dal fatto che l'esistenza non ha un senso già dato e che ciascuno è responsabile di quello che costruisce. Affronta l'assurdo senza rassegnarsi. Si può leggere come una risposta al nichilismo."
+                }
+              ]
             },
             {
               "id": "5.3.3",
@@ -1182,6 +1422,302 @@
     [
       "1.1",
       "1.4"
+    ],
+    [
+      "1.1.2.1",
+      "1.1.7"
+    ],
+    [
+      "1.1.2.2",
+      "1.1.6"
+    ],
+    [
+      "1.1.1.1",
+      "1.1.5"
+    ],
+    [
+      "1.1.1.2",
+      "1.1.5"
+    ],
+    [
+      "1.1.1.2",
+      "1.2.6"
+    ],
+    [
+      "1.2.2.1",
+      "4.2.2"
+    ],
+    [
+      "1.2.2.2",
+      "4.2.2"
+    ],
+    [
+      "1.2.2.2",
+      "1.2.1"
+    ],
+    [
+      "1.3.3.1",
+      "3.2.4"
+    ],
+    [
+      "1.3.3.1",
+      "1.3.6"
+    ],
+    [
+      "1.3.3.2",
+      "3.2.2"
+    ],
+    [
+      "1.3.3.2",
+      "5.1.1"
+    ],
+    [
+      "1.4.2.1",
+      "1.1.5"
+    ],
+    [
+      "1.4.2.1",
+      "2.1.3"
+    ],
+    [
+      "1.4.2.2",
+      "2.1.2"
+    ],
+    [
+      "1.4.2.2",
+      "5.1.6"
+    ],
+    [
+      "2.1.1.1",
+      "2.2.1"
+    ],
+    [
+      "2.1.1.1",
+      "3.2.2"
+    ],
+    [
+      "2.1.1.2",
+      "5.1.2"
+    ],
+    [
+      "2.1.1.2",
+      "5.2.4"
+    ],
+    [
+      "2.2.1.1",
+      "1.1.5"
+    ],
+    [
+      "2.2.1.1",
+      "2.2.3"
+    ],
+    [
+      "2.2.1.2",
+      "2.3.3"
+    ],
+    [
+      "2.2.1.2",
+      "5.2.3"
+    ],
+    [
+      "2.3.1.1",
+      "4.2.3"
+    ],
+    [
+      "2.3.1.1",
+      "3.1.1"
+    ],
+    [
+      "2.3.1.2",
+      "4.1.4"
+    ],
+    [
+      "2.3.1.2",
+      "3.1.2"
+    ],
+    [
+      "3.1.1.1",
+      "3.2.4"
+    ],
+    [
+      "3.1.1.1",
+      "4.2.3"
+    ],
+    [
+      "3.1.1.2",
+      "4.1.4.1"
+    ],
+    [
+      "3.1.1.2",
+      "3.3.1"
+    ],
+    [
+      "3.2.1.1",
+      "3.2.6"
+    ],
+    [
+      "3.2.1.1",
+      "3.2.5"
+    ],
+    [
+      "3.2.1.2",
+      "3.4.1"
+    ],
+    [
+      "3.2.1.2",
+      "5.3.4"
+    ],
+    [
+      "3.2.3.1",
+      "3.3.4.1"
+    ],
+    [
+      "3.2.3.1",
+      "3.1.5"
+    ],
+    [
+      "3.2.3.2",
+      "3.1.3"
+    ],
+    [
+      "3.2.3.2",
+      "3.4.1"
+    ],
+    [
+      "3.3.4.1",
+      "5.1.5"
+    ],
+    [
+      "3.3.4.1",
+      "3.3.4.2"
+    ],
+    [
+      "3.3.4.2",
+      "4.3.1"
+    ],
+    [
+      "3.3.4.2",
+      "3.3.2"
+    ],
+    [
+      "3.4.2.1",
+      "4.2.2"
+    ],
+    [
+      "3.4.2.1",
+      "3.1.4"
+    ],
+    [
+      "3.4.2.2",
+      "3.4.3"
+    ],
+    [
+      "3.4.2.2",
+      "3.4.6"
+    ],
+    [
+      "4.1.1.1",
+      "4.1.5"
+    ],
+    [
+      "4.1.1.1",
+      "3.3.1"
+    ],
+    [
+      "4.1.1.2",
+      "2.2.1"
+    ],
+    [
+      "4.1.1.2",
+      "4.1.2"
+    ],
+    [
+      "4.1.4.1",
+      "2.3.2"
+    ],
+    [
+      "4.1.4.2",
+      "3.1.2"
+    ],
+    [
+      "4.1.4.2",
+      "3.3.1"
+    ],
+    [
+      "4.2.1.1",
+      "4.1.2"
+    ],
+    [
+      "4.2.1.1",
+      "1.1.6"
+    ],
+    [
+      "4.2.1.2",
+      "3.1.3"
+    ],
+    [
+      "4.2.1.2",
+      "5.3.3"
+    ],
+    [
+      "5.1.1.1",
+      "5.1.2"
+    ],
+    [
+      "5.1.1.1",
+      "3.2.2"
+    ],
+    [
+      "5.1.1.2",
+      "1.4.6"
+    ],
+    [
+      "5.1.1.2",
+      "2.1.1"
+    ],
+    [
+      "5.2.2.1",
+      "5.1.5"
+    ],
+    [
+      "5.2.2.1",
+      "2.2.2"
+    ],
+    [
+      "5.2.2.2",
+      "2.2.1"
+    ],
+    [
+      "5.2.2.2",
+      "5.2.5"
+    ],
+    [
+      "5.3.1.1",
+      "5.3.5"
+    ],
+    [
+      "5.3.1.1",
+      "3.3.4"
+    ],
+    [
+      "5.3.1.2",
+      "5.3.5"
+    ],
+    [
+      "5.3.1.2",
+      "5.1.4"
+    ],
+    [
+      "5.3.2.1",
+      "4.3.5"
+    ],
+    [
+      "5.3.2.2",
+      "3.4.1"
+    ],
+    [
+      "5.3.2.2",
+      "4.3.4"
     ]
   ]
 }

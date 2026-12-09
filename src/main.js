@@ -11,7 +11,6 @@ import { costruisciGrafo, DIMENSIONI, rng } from './layout.js';
 const $ = (id) => document.getElementById(id);
 const riduciMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLORE_SFONDO = 0x05060e;
-const ORO = new THREE.Color(0xf0b44c);
 
 // ------------------------------------------------------------------ dati
 async function caricaDati() {
@@ -117,42 +116,6 @@ const alone = texturaAlone();
   })));
 }
 
-// ------------------------------------------------------------------ tessuto neurale (disegna il volume del cervello)
-const gruppoTessuto = new THREE.Group();
-scena.add(gruppoTessuto);
-{
-  const S = cervello.S;
-  const puntoDentro = () => {
-    for (let i = 0; i < 60; i++) {
-      const p = new THREE.Vector3((rand() * 2 - 1) * S, (rand() * 1.9 - 1.1) * S, (rand() * 1.4 - 0.7) * S);
-      if (cervello.dentro(p.x, p.y, p.z)) return p;
-    }
-    return null;
-  };
-  const punti = [], fibre = [];
-  for (let i = 0; i < 2600; i++) { const p = puntoDentro(); if (p) punti.push(p.x, p.y, p.z); }
-  for (let i = 0; i < 1100; i++) {
-    const p = puntoDentro();
-    if (!p) continue;
-    const q = p.clone().addScaledVector(dirCasuale(), 8 + rand() * 18);
-    if (cervello.dentro(q.x, q.y, q.z)) fibre.push(p.x, p.y, p.z, q.x, q.y, q.z);
-  }
-  const gp = new THREE.BufferGeometry();
-  gp.setAttribute('position', new THREE.BufferAttribute(new Float32Array(punti), 3));
-  const pt = new THREE.Points(gp, new THREE.PointsMaterial({
-    size: 1.6, sizeAttenuation: false, map: alone, color: 0x6f86c4, transparent: true, opacity: 0.32,
-    blending: THREE.AdditiveBlending, depthWrite: false,
-  }));
-  pt.frustumCulled = false;
-  const gf = new THREE.BufferGeometry();
-  gf.setAttribute('position', new THREE.BufferAttribute(new Float32Array(fibre), 3));
-  const lf = new THREE.LineSegments(gf, new THREE.LineBasicMaterial({
-    color: 0x5d74b8, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false,
-  }));
-  lf.frustumCulled = false;
-  gruppoTessuto.add(pt, lf);
-}
-
 // ------------------------------------------------------------------ curve organiche (dendriti)
 function curvaOrganica(A, B, ampiezza, punti) {
   const dir = B.clone().sub(A);
@@ -174,7 +137,7 @@ function curvaOrganica(A, B, ampiezza, punti) {
 const gruppo = new THREE.Group();
 scena.add(gruppo);
 const SEGMENTI = 44;
-const sorgenti = []; // tutto ciò che ha un livello di luminosità .k (archi + assone)
+const sorgenti = []; // tutto ciò che ha un livello di luminosità .k (archi)
 
 for (const e of archi) {
   const lung = e.a.pos.distanceTo(e.b.pos);
@@ -183,7 +146,7 @@ for (const e of archi) {
     : curvaOrganica(e.a.pos, e.b.pos, 0.07, 3);
   e.lung = lung;
   e.colore = e.tipo === 'link' ? new THREE.Color(0xe9efff) : e.b.colore.clone();
-  e.opBase = e.tipo === 'link' ? 0.13 : [0, 0.95, 0.75, 0.6, 0.5, 0.45, 0.4][Math.min(e.b.livello, 6)];
+  e.opBase = e.tipo === 'link' ? 0.16 : [0, 0.95, 0.85, 0.75, 0.65, 0.6, 0.55][Math.min(e.b.livello, 6)];
   const geo = new THREE.BufferGeometry().setFromPoints(e.curva.getPoints(SEGMENTI));
   e.linea = new THREE.Line(geo, new THREE.LineBasicMaterial({
     color: e.colore, transparent: true, opacity: e.opBase, blending: THREE.AdditiveBlending, depthWrite: false,
@@ -192,101 +155,6 @@ for (const e of archi) {
   e.k = 1; e.kBersaglio = 1;
   e.idx = sorgenti.push(e) - 1;
 }
-
-// ------------------------------------------------------------------ assone decorativo (come nel neurone)
-// scende dal soma lungo il tronco encefalico, come il midollo spinale
-const dirAssone = new THREE.Vector3(-0.15, -1, 0.05).normalize();
-const fineAssone = dirAssone.clone().multiplyScalar(raggioTot * 1.1);
-const assone = { tipo: 'assone', colore: ORO.clone(), opBase: 0.5, k: 1, kBersaglio: 1 };
-assone.curva = curvaOrganica(new THREE.Vector3(), fineAssone, 0.05, 3);
-assone.linea = new THREE.Line(
-  new THREE.BufferGeometry().setFromPoints(assone.curva.getPoints(SEGMENTI)),
-  new THREE.LineBasicMaterial({ color: ORO, transparent: true, opacity: assone.opBase, blending: THREE.AdditiveBlending, depthWrite: false })
-);
-gruppo.add(assone.linea);
-assone.idx = sorgenti.push(assone) - 1;
-
-// ------------------------------------------------------------------ rametti e spine (decorazione)
-// raccoglitori: posizioni, colore di base e "proprietario" (per la dissolvenza insieme al ramo)
-const rametti = { pos: [], col: [], own: [] };
-const spine = { pos: [], col: [], own: [] };
-const spineAssone = { pos: [], col: [], own: [] };
-
-function aggiungiSegmento(p, q, sorg, luce) {
-  const c = sorg.colore;
-  for (const v of [p, q]) {
-    rametti.pos.push(v.x, v.y, v.z);
-    rametti.col.push(c.r * luce, c.g * luce, c.b * luce);
-    rametti.own.push(sorg.idx);
-  }
-}
-function aggiungiSpina(p, sorg, dest, luce) {
-  const c = sorg.colore;
-  dest.pos.push(p.x, p.y, p.z);
-  dest.col.push(Math.min(c.r * luce + 0.25, 1.5), Math.min(c.g * luce + 0.25, 1.5), Math.min(c.b * luce + 0.25, 1.5));
-  dest.own.push(sorg.idx);
-}
-function crescita(P, d, lunghezza, passi, sorg, dest, prof) {
-  let p = P.clone();
-  const dir = d.clone();
-  const passo = lunghezza / passi;
-  for (let s = 0; s < passi; s++) {
-    const q = p.clone().addScaledVector(dir, passo);
-    aggiungiSegmento(p, q, sorg, 0.78 - s * 0.12);
-    if (s === 1 && prof < 1 && rand() < 0.4) {
-      crescita(q, dir.clone().add(dirCasuale().multiplyScalar(0.9)).normalize(), lunghezza * 0.55, 2, sorg, dest, prof + 1);
-    }
-    p = q;
-    dir.add(dirCasuale().multiplyScalar(0.45)).normalize();
-  }
-  aggiungiSpina(p, sorg, dest, 0.9);
-}
-function rametti_su(curva, sorg, dest, quanti, scala, tMin = 0.08, tMax = 0.96) {
-  for (let i = 0; i < quanti; i++) {
-    const t = tMin + rand() * (tMax - tMin);
-    const P = curva.getPoint(t);
-    const T = curva.getTangent(t);
-    const d = dirCasuale();
-    d.addScaledVector(T, -d.dot(T) * 0.7).addScaledVector(T, 0.5).normalize();
-    crescita(P, d, (2.2 + rand() * 4.6) * scala, rand() < 0.5 ? 2 : 3, sorg, dest, 0);
-  }
-}
-
-for (const e of archi) {
-  if (e.tipo !== 'albero') continue;
-  const scala = 1 - 0.1 * Math.min(e.b.livello, 5);
-  const quanti = Math.min(Math.max(Math.round(e.lung / 3.4), 5), 16);
-  rametti_su(e.curva, e, spine, quanti, scala);
-}
-// ciuffo dorato alla fine dell'assone
-rametti_su(assone.curva, assone, spineAssone, 34, 1.5, 0.78, 1);
-
-function costruisciLinee(r) {
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(r.pos), 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(r.col), 3));
-  return geo;
-}
-const geoRametti = costruisciLinee(rametti);
-const matRametti = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
-const lineeRametti = new THREE.LineSegments(geoRametti, matRametti);
-const baseRametti = Float32Array.from(rametti.col);
-
-function costruisciPunti(r, dimensione) {
-  const geo = costruisciLinee(r);
-  const mat = new THREE.PointsMaterial({
-    size: dimensione, sizeAttenuation: false, map: alone, vertexColors: true, transparent: true,
-    blending: THREE.AdditiveBlending, depthWrite: false,
-  });
-  const punti = new THREE.Points(geo, mat);
-  punti.frustumCulled = false;
-  return { punti, geo, mat, base: Float32Array.from(r.col), own: r.own };
-}
-const pSpine = costruisciPunti(spine, 2.6);
-const pAssone = costruisciPunti(spineAssone, 4);
-const gruppoDecor = new THREE.Group();
-gruppoDecor.add(lineeRametti, pSpine.punti, pAssone.punti);
-gruppo.add(gruppoDecor);
 
 // ------------------------------------------------------------------ nodi (spine "vere" = argomenti)
 const gruppoNodi = new THREE.Group();
@@ -364,7 +232,6 @@ function aggiornaEvidenza() {
     const diretto = selezionato && (e.a === selezionato || e.b === selezionato);
     e.kBersaglio = !selezionato ? 1 : diretto ? 1.7 : 0.1;
   }
-  assone.kBersaglio = selezionato ? 0.15 : 1;
 }
 
 // ------------------------------------------------------------------ volo della camera
@@ -446,6 +313,8 @@ function seleziona(n, vola = true) {
   sopra = null;
   aggiornaEvidenza();
   disegnaPannello(n);
+  if (innerWidth <= 700) chiudiSchema();
+  evidenziaSchema(n);
   controlli.autoRotate = false;
   history.replaceState(null, '', n === radice ? location.pathname + location.search : `#${encodeURIComponent(n.id)}`);
 
@@ -470,6 +339,7 @@ function deseleziona(chiudiHash = true) {
   aggiornaEvidenza();
   pannello.classList.add('nascosto');
   document.body.classList.remove('pannello-aperto');
+  evidenziaSchema(null);
   if (chiudiHash) history.replaceState(null, '', location.pathname + location.search);
   riprendiRotazione();
 }
@@ -537,14 +407,9 @@ $('btn-home').addEventListener('click', vistaGenerale);
 // ------------------------------------------------------------------ impostazioni grafiche
 function applicaImpostazioni() {
   bagliore.strength = imp.bagliore;
-  matRametti.opacity = 0.55 * imp.spessore;
-  pSpine.mat.size = 2.6 * imp.punti;
-  pAssone.mat.size = 4 * imp.punti;
   scena.fog.density = imp.profondita;
   controlli.autoRotateSpeed = imp.velocita;
   document.documentElement.style.setProperty('--scala-et', String(imp.etichette));
-  gruppoDecor.visible = imp.spine;
-  gruppoTessuto.visible = imp.spine;
 }
 const cursori = [
   ['imp-bagliore', 'bagliore'], ['imp-spessore', 'spessore'], ['imp-punti', 'punti'],
@@ -553,11 +418,9 @@ const cursori = [
 cursori.forEach(([id, chiave]) => {
   $(id).addEventListener('input', (e) => { imp[chiave] = parseFloat(e.target.value); applicaImpostazioni(); });
 });
-$('imp-spine').addEventListener('change', (e) => { imp.spine = e.target.checked; applicaImpostazioni(); });
 $('imp-reset').addEventListener('click', () => {
   Object.assign(imp, IMP_BASE);
   cursori.forEach(([id, chiave]) => { $(id).value = String(imp[chiave]); });
-  $('imp-spine').checked = imp.spine;
   applicaImpostazioni();
 });
 $('btn-impostazioni').addEventListener('click', (e) => {
@@ -566,6 +429,101 @@ $('btn-impostazioni').addEventListener('click', (e) => {
   e.currentTarget.setAttribute('aria-expanded', String(!pannelloImp.hidden));
 });
 applicaImpostazioni();
+
+// ------------------------------------------------------------------ schema scritto
+const schema = $('schema');
+const mappaSchema = new Map();
+let schemaSel = null;
+
+function costruisciSchema() {
+  const corpo = $('schema-corpo');
+  corpo.replaceChildren();
+  const crea = (tag, classe, testo) => { const el = document.createElement(tag); if (classe) el.className = classe; if (testo != null) el.textContent = testo; return el; };
+  const voce = (n) => {
+    const li = crea('li');
+    li.style.setProperty('--ramo', `#${n.colore.getHexString()}`);
+    const riga = crea('div', 'riga');
+    if (n.figli.length) {
+      const t = crea('button', 'apri', '▾');
+      t.type = 'button';
+      t.setAttribute('aria-label', 'Apri o chiudi');
+      t.addEventListener('click', () => { const chiuso = li.classList.toggle('chiuso'); t.textContent = chiuso ? '▸' : '▾'; });
+      riga.append(t);
+    } else {
+      riga.append(crea('span', 'vuoto-t'));
+    }
+    if (n.id !== 'radice') riga.append(crea('sup', 'num', n.id));
+    const tit = crea('button', 'tit', n.titolo);
+    tit.type = 'button';
+    tit.addEventListener('click', () => seleziona(n));
+    riga.append(tit);
+    if (n.collegati.size) {
+      const coll = crea('span', 'coll', '↔');
+      [...n.collegati].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true })).forEach((x) => {
+        const l = crea('button', 'lnk', x.id);
+        l.type = 'button';
+        l.title = x.titolo;
+        l.addEventListener('click', () => seleziona(x));
+        coll.append(l);
+      });
+      riga.append(coll);
+    }
+    li.append(riga);
+    if (n.figli.length) {
+      const u = crea('ul');
+      n.figli.forEach((f) => u.append(voce(f)));
+      li.append(u);
+    }
+    mappaSchema.set(n, { li, riga });
+    return li;
+  };
+  const albero = crea('ul', 'albero');
+  albero.append(voce(radice));
+  corpo.append(albero);
+}
+costruisciSchema();
+
+function impostaTutti(chiuso) {
+  schema.querySelectorAll('li').forEach((li) => {
+    if (!li.querySelector(':scope > ul')) return;
+    li.classList.toggle('chiuso', chiuso);
+    const t = li.querySelector(':scope > .riga > .apri');
+    if (t) t.textContent = chiuso ? '▸' : '▾';
+  });
+  if (chiuso) mappaSchema.get(radice).li.classList.remove('chiuso');
+}
+function evidenziaSchema(n) {
+  if (schemaSel) mappaSchema.get(schemaSel).riga.classList.remove('sel');
+  schemaSel = n;
+  if (!n) return;
+  const voceN = mappaSchema.get(n);
+  voceN.riga.classList.add('sel');
+  for (let p = n.genitore; p; p = p.genitore) {
+    const v = mappaSchema.get(p);
+    v.li.classList.remove('chiuso');
+    const t = v.riga.querySelector('.apri');
+    if (t) t.textContent = '▾';
+  }
+  if (!schema.classList.contains('nascosto')) voceN.riga.scrollIntoView({ block: 'nearest' });
+}
+function aggiornaSchemaUI() {
+  const aperto = !schema.classList.contains('nascosto');
+  document.body.classList.toggle('schema-aperto', aperto);
+  $('btn-schema').setAttribute('aria-expanded', String(aperto));
+}
+function apriSchema() {
+  schema.classList.remove('nascosto');
+  aggiornaSchemaUI();
+  if (schemaSel) evidenziaSchema(schemaSel);
+}
+function chiudiSchema() {
+  schema.classList.add('nascosto');
+  aggiornaSchemaUI();
+}
+$('btn-schema').addEventListener('click', () => (schema.classList.contains('nascosto') ? apriSchema() : chiudiSchema()));
+$('schema-x').addEventListener('click', chiudiSchema);
+$('schema-apri').addEventListener('click', () => impostaTutti(false));
+$('schema-chiudi-tutto').addEventListener('click', () => impostaTutti(true));
 
 // ------------------------------------------------------------------ ricerca
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -643,18 +601,6 @@ const orologio = new THREE.Clock();
 const base = new THREE.Color();
 const tmp = new THREE.Vector3();
 
-function aggiornaColoriPerProprietario(geo, baseArr, own) {
-  const attr = geo.attributes.color;
-  const arr = attr.array;
-  for (let v = 0; v < own.length; v++) {
-    const k = Math.min(sorgenti[own[v]].k, 1.2);
-    arr[v * 3] = baseArr[v * 3] * k;
-    arr[v * 3 + 1] = baseArr[v * 3 + 1] * k;
-    arr[v * 3 + 2] = baseArr[v * 3 + 2] * k;
-  }
-  attr.needsUpdate = true;
-}
-
 function animazione() {
   requestAnimationFrame(animazione);
   const dt = Math.min(orologio.getDelta(), 0.05);
@@ -693,12 +639,6 @@ function animazione() {
   for (const s of sorgenti) {
     s.k += (s.kBersaglio - s.k) * Math.min(dt * 8, 1);
     s.linea.material.opacity = Math.min(s.opBase * s.k * imp.spessore, 1);
-  }
-
-  if (imp.spine) {
-    aggiornaColoriPerProprietario(geoRametti, baseRametti, rametti.own);
-    aggiornaColoriPerProprietario(pSpine.geo, pSpine.base, pSpine.own);
-    aggiornaColoriPerProprietario(pAssone.geo, pAssone.base, pAssone.own);
   }
 
   impulsi.forEach((p, i) => {

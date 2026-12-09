@@ -22,6 +22,7 @@
   <div id="comandi">
     <button id="btn-home" type="button">vista generale</button>
     <button id="btn-rotazione" type="button" aria-pressed="true">rotazione</button>
+    <button id="btn-schema" type="button" aria-expanded="false" aria-controls="schema">mostra schema</button>
     <button id="btn-impostazioni" type="button" aria-expanded="false" aria-controls="impostazioni">impostazioni</button>
   </div>
 
@@ -32,11 +33,20 @@
     <label><span>profondità</span><input id="imp-profondita" type="range" min="0" max="0.004" step="0.0001" value="0.0009" /></label>
     <label><span>velocità rotazione</span><input id="imp-velocita" type="range" min="0" max="2" step="0.05" value="0.45" /></label>
     <label><span>dimensione etichette</span><input id="imp-etichette" type="range" min="0.7" max="1.6" step="0.05" value="1" /></label>
-    <label class="spunta"><input id="imp-spine" type="checkbox" checked /><span>mostra spine e tessuto</span></label>
     <button id="imp-reset" type="button">ripristina</button>
   </section>
 
   <p id="suggerimento">soma: la realtà · dendriti: i rami della conoscenza · punti luminosi: gli argomenti</p>
+
+  <aside id="schema" class="nascosto" aria-label="Schema degli argomenti">
+    <div id="schema-testa">
+      <h2>schema</h2>
+      <button id="schema-apri" type="button">espandi</button>
+      <button id="schema-chiudi-tutto" type="button">comprimi</button>
+      <button id="schema-x" type="button" aria-label="Chiudi lo schema">×</button>
+    </div>
+    <div id="schema-corpo"></div>
+  </aside>
 
   <aside id="pannello" class="nascosto" aria-live="polite">
     <button id="chiudi" type="button" aria-label="Chiudi">×</button>

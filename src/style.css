@@ -265,7 +265,7 @@ html, body {
   }
   #pannello.nascosto { transform: translateY(100%); }
   #comandi { bottom: max(12px, env(safe-area-inset-bottom)); flex-wrap: wrap; max-width: calc(100vw - 28px); }
-  body.pannello-aperto #comandi { bottom: calc(52vh + 12px); }
+  body.pannello-aperto #comandi, body.schema-aperto #comandi { bottom: calc(52vh + 12px); }
   #impostazioni {
     top: auto;
     bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px);
@@ -273,7 +273,9 @@ html, body {
     max-height: calc(100vh - 230px);
     overflow-y: auto;
   }
-  body.pannello-aperto #impostazioni { bottom: calc(52vh + 88px); max-height: calc(48vh - 150px); }
+  body.pannello-aperto #impostazioni, body.schema-aperto #impostazioni { bottom: calc(52vh + 88px); max-height: calc(48vh - 150px); }
+  #schema { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52vh; border-right: 0; border-top: 1px solid var(--linea); }
+  #schema.nascosto { transform: translateY(100%); }
   #suggerimento { display: none; }
 }
 
@@ -284,3 +286,36 @@ html, body {
 /* intestazione fissa del pannello: titolo e percorso restano visibili mentre si scorre il testo */
 #testata { flex: none; padding: 16px 44px 12px 22px; border-bottom: 1px solid var(--linea); background: rgba(8, 10, 22, 0.6); }
 #corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 22px 26px; }
+
+/* ---------- schema scritto degli argomenti ---------- */
+#schema {
+  position: fixed; top: 52px; left: 0; bottom: 0; width: min(400px, 100vw);
+  display: flex; flex-direction: column; overflow: hidden;
+  border-right: 1px solid var(--linea); background: var(--pannello); backdrop-filter: blur(14px);
+  z-index: 19; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+#schema.nascosto { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+#schema-testa { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--linea); font-family: var(--mono); }
+#schema-testa h2 { margin: 0 auto 0 0; font-size: 0.8rem; font-weight: 500; }
+#schema-testa button { padding: 4px 8px; border-radius: 3px; border: 1px solid var(--linea); background: transparent; color: var(--tenue); font-family: var(--mono); font-size: 0.66rem; cursor: pointer; }
+#schema-testa button:hover { color: var(--testo); border-color: var(--accento); }
+#schema-testa button:focus-visible { outline: 1px solid var(--accento); }
+#schema-corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 24px 12px; }
+.albero, .albero ul { list-style: none; margin: 0; padding: 0; }
+.albero ul { margin-left: 8px; padding-left: 9px; border-left: 1px solid color-mix(in srgb, var(--ramo, #7080b0) 38%, transparent); }
+.albero li.chiuso > ul { display: none; }
+.riga { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 6px; padding: 2px 3px; border-radius: 3px; }
+.riga.sel { background: rgba(255, 255, 255, 0.08); }
+.riga .apri { all: unset; width: 14px; cursor: pointer; color: var(--tenue); font-size: 0.7rem; text-align: center; }
+.riga .vuoto-t { display: inline-block; width: 14px; }
+.riga .num { position: relative; top: -0.5em; line-height: 0; font-family: var(--mono); font-size: 0.58rem; color: var(--ramo, var(--tenue)); margin-right: -3px; }
+.riga .tit { all: unset; cursor: pointer; font-family: var(--sans); font-size: 0.84rem; color: var(--testo); }
+.riga .tit:hover { text-decoration: underline; }
+.riga .coll { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 3px; font-family: var(--mono); font-size: 0.6rem; color: var(--tenue); }
+.riga .lnk { all: unset; cursor: pointer; padding: 0 4px; border: 1px solid var(--linea); border-radius: 3px; color: var(--tenue); font-family: var(--mono); font-size: 0.6rem; }
+.riga .lnk:hover { color: var(--testo); border-color: var(--accento); }
+.riga button:focus-visible { outline: 1px solid var(--accento); outline-offset: 1px; }
+@media (min-width: 701px) {
+  body.schema-aperto #comandi { left: calc(min(400px, 100vw) + 14px); }
+  body.schema-aperto #impostazioni { left: calc(min(400px, 100vw) + 14px); }
+}

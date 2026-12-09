@@ -144,7 +144,7 @@ export function costruisciGrafo(dati) {
     const r = n.pos.length();
     if (r < 1e-6) continue;
     const d = n.pos.clone().divideScalar(r);
-    n.pos.copy(d).multiplyScalar((r / rmax) * cervello.raggio([d.x, d.y, d.z]) * 0.96);
+    n.pos.copy(d).multiplyScalar((0.42 + 0.58 * (r / rmax)) * cervello.raggio([d.x, d.y, d.z]) * 0.96);
   }
 
   // ---- collegamenti trasversali ----
