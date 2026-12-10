@@ -1,9 +1,9 @@
 // Controllo con le mani tramite la fotocamera frontale (MediaPipe Hand Landmarker).
 // Pallino grande = punta dell'indice, pallino piccolo = punta del pollice, uno per mano (max 4 dita).
-//   - pizzico (indice + pollice) breve su un pulsante/nome = clic
-//   - pizzico e trascinamento nella scena = ruota la rete; su pannelli e schema = scorre
-//   - pizzico e trascinamento su un cursore delle impostazioni = lo regola
-//   - pizzico con tutte e due le mani: allontanando o avvicinando le mani = zoom
+//   - pizzico RAPIDO (indice + pollice) su un pulsante, un nome o un punto = clic
+//   - pizzico TENUTO ~1,5 s (il pallino si riempie): poi muovendo la mano si ruota la rete,
+//     si scorrono i pannelli e lo schema, si regola un cursore delle impostazioni
+//   - pizzico tenuto con tutte e due le mani (~1 s): allontanando o avvicinando le mani = zoom
 import * as THREE from 'three';
 
 const VERSIONE = '1.3.0'; // deve coincidere con la versione in package.json
@@ -16,7 +16,9 @@ const SOGLIA_PIZZICO_OFF = 0.46;  // sopra = pizzico rilasciato
 const MARGINI = { x0: 0.12, x1: 0.88, y0: 0.1, y1: 0.8 }; // parte dell'inquadratura che copre tutto lo schermo
 const LISCIATURA_PUNTA = 0.55;    // 0..1: più alto = più reattivo, più basso = più stabile
 const LISCIATURA_PALMO = 0.4;
-const SOGLIA_TRASCINAMENTO = 38;  // pixel di movimento oltre i quali un pizzico diventa trascinamento (più alto = clic più facile)
+const TEMPO_TENUTA = 1500;        // ms di pizzico tenuto prima che parta il trascinamento (sotto questo tempo è un clic)
+const TEMPO_ZOOM = 1000;          // ms di pizzico con due mani prima che parta lo zoom
+const TOLLERANZA_TOCCO = 90;      // pixel: se durante un pizzico rapido la mano si sposta di più, il clic viene annullato
 const VELOCITA_ROTAZIONE = 0.9;
 
 const INTERATTIVO = 'button, a, input, select, label, #risultati li';
@@ -39,6 +41,7 @@ export function creaControlloMani(api) {
   let ultimaRilevazione = 0;
   let ultimoHover = 0;
   let zoom = null;
+  let attesaZoom = 0;
   let anteprima = true;
   let timerAvviso = null;
   const mani = new Map();
@@ -82,7 +85,8 @@ export function creaControlloMani(api) {
   function disegna(m) {
     m.elIdx.style.transform = `translate3d(${m.idx.x}px, ${m.idx.y}px, 0)`;
     m.elPol.style.transform = `translate3d(${m.pol.x}px, ${m.pol.y}px, 0)`;
-    m.elIdx.classList.toggle('pinch', m.pinch);
+    m.elIdx.classList.toggle('pinch', !!m.armato);
+    m.elIdx.classList.toggle('carica', !!m.carica);
   }
 
   // ------------------------------------------------------------------ azioni sulla scena
@@ -137,7 +141,7 @@ export function creaControlloMani(api) {
   function iniziaPressione(m, ora) {
     const p0 = m.hist[0] || m.idx; // posizione di un attimo prima: il pizzico sposta un po' la punta dell'indice
     const el = elementoA(p0.x, p0.y);
-    const pr = { x: p0.x, y: p0.y, palmo0: { ...m.palmo }, palmoPrec: { ...m.palmo }, t: ora, trascinato: false, modo: 'niente', el: null, scorrevole: null, scroll0: 0 };
+    const pr = { x: p0.x, y: p0.y, palmo0: { ...m.palmo }, palmoPrec: { ...m.palmo }, t: ora, armato: false, modo: 'niente', el: null, scorrevole: null, scroll0: 0 };
     if (el) {
       pr.scorrevole = trovaScorrevole(el);
       const interattivo = el.closest(INTERATTIVO) || (eScena(el) ? null : interattivoVicino(p0.x, p0.y));
@@ -145,49 +149,53 @@ export function creaControlloMani(api) {
         : interattivo.matches('label') ? interattivo.querySelector('input[type="range"]') : null);
       if (cursore) { pr.modo = 'cursore'; pr.el = cursore; }
       else if (interattivo) { pr.modo = 'tocco'; pr.el = interattivo; }
-      else if (pr.scorrevole) { pr.modo = 'scorri'; pr.el = pr.scorrevole; pr.scroll0 = pr.scorrevole.scrollTop; }
+      else if (pr.scorrevole) { pr.modo = 'scorri'; pr.el = pr.scorrevole; }
       else if (eScena(el)) pr.modo = 'scena';
     }
     m.press = pr;
+    m.elIdx.style.setProperty('--tenuta', `${TEMPO_TENUTA}ms`);
     pausaRotazione();
     annullaVolo();
   }
 
-  function muovi(m) {
+  function muovi(m, ora) {
     const pr = m.press;
-    const dx = m.palmo.x - pr.palmo0.x, dy = m.palmo.y - pr.palmo0.y;
-    const spost = Math.hypot(dx, dy);
-    if (pr.modo === 'scena') {
-      if (!pr.trascinato && spost > SOGLIA_TRASCINAMENTO) pr.trascinato = true;
-      if (pr.trascinato) ruota(m.palmo.x - pr.palmoPrec.x, m.palmo.y - pr.palmoPrec.y);
-    } else if (pr.modo === 'scorri') {
-      pr.el.scrollTop = pr.scroll0 - dy;
-      if (spost > 12) pr.trascinato = true;
-    } else if (pr.modo === 'cursore') {
-      impostaCursore(pr.el, m.idx.x);
-      pr.trascinato = true;
-    } else if (pr.modo === 'tocco' && spost > SOGLIA_TRASCINAMENTO + 6) {
-      if (pr.scorrevole) { // si è iniziato su un pulsante ma si sta trascinando: era uno scorrimento
-        pr.modo = 'scorri'; pr.el = pr.scorrevole; pr.scroll0 = pr.scorrevole.scrollTop; pr.palmo0 = { ...m.palmo };
-      }
-      pr.trascinato = true;
+    if (!pr.armato) {
+      if (ora - pr.t < TEMPO_TENUTA) return; // finché non è passato il tempo, il movimento viene ignorato
+      // pizzico tenuto abbastanza a lungo: da ora il movimento della mano guida l'azione
+      pr.armato = true;
+      pr.palmo0 = { ...m.palmo };
+      pr.palmoPrec = { ...m.palmo };
+      if (pr.modo === 'tocco') { pr.modo = pr.scorrevole ? 'scorri' : 'niente'; pr.el = pr.scorrevole; }
+      if (pr.modo === 'scorri') pr.scroll0 = pr.el.scrollTop;
+      navigator.vibrate?.(25);
+      return;
     }
+    const dy = m.palmo.y - pr.palmo0.y;
+    if (pr.modo === 'scena') ruota(m.palmo.x - pr.palmoPrec.x, m.palmo.y - pr.palmoPrec.y);
+    else if (pr.modo === 'scorri') pr.el.scrollTop = pr.scroll0 - dy;
+    else if (pr.modo === 'cursore') impostaCursore(pr.el, m.idx.x);
     pr.palmoPrec = { ...m.palmo };
   }
 
-  function rilascia(m, ora) {
+  function rilascia(m) {
     const pr = m.press;
     m.press = null;
     if (!pr) return;
-    const breve = ora - pr.t < 1800;
-    if (pr.modo === 'tocco' && !pr.trascinato && breve) {
-      lampeggia(pr.x, pr.y);
-      pr.el.click();
-    } else if (pr.modo === 'scena' && !pr.trascinato && breve) {
-      lampeggia(pr.x, pr.y);
-      const n = nodoVicino(pr.x, pr.y);
-      if (n) seleziona(n);
-      else if (getSelezionato()) deseleziona();
+    // pizzico rapido (rilasciato prima del tempo di "tenuta") e mano rimasta ferma = clic
+    if (!pr.armato && distanza(m.palmo, pr.palmo0) <= TOLLERANZA_TOCCO) {
+      if (pr.modo === 'tocco') {
+        lampeggia(pr.x, pr.y);
+        pr.el.click();
+      } else if (pr.modo === 'scena') {
+        lampeggia(pr.x, pr.y);
+        const n = nodoVicino(pr.x, pr.y);
+        if (n) seleziona(n);
+        else if (getSelezionato()) deseleziona();
+      } else if (pr.modo === 'cursore') {
+        lampeggia(pr.x, pr.y);
+        impostaCursore(pr.el, pr.x);
+      }
     }
     riprendiRotazione();
   }
@@ -219,22 +227,32 @@ export function creaControlloMani(api) {
     while (m.hist.length && ora - m.hist[0].t > 160) m.hist.shift();
     if (!m.pinch && m.rapporto < SOGLIA_PIZZICO_ON) { m.pinch = true; m.inizioPinch = true; }
     else if (m.pinch && m.rapporto > SOGLIA_PIZZICO_OFF) { m.pinch = false; m.fineP = true; }
-    disegna(m);
   }
 
   function gestisci(ora) {
     const lista = [...mani.values()];
     const pizzicate = lista.filter((m) => m.pinch);
     if (pizzicate.length === 2) {
-      if (!zoom) iniziaZoom(pizzicate); else aggiornaZoom(pizzicate);
-      lista.forEach((m) => { m.inizioPinch = false; m.fineP = false; });
+      // due mani che pizzicano: nessun clic, e dopo TEMPO_ZOOM parte lo zoom
+      lista.forEach((m) => { m.press = null; m.inizioPinch = false; m.fineP = false; });
+      if (!attesaZoom) {
+        attesaZoom = ora;
+        pizzicate.forEach((m) => m.elIdx.style.setProperty('--tenuta', `${TEMPO_ZOOM}ms`));
+      }
+      if (!zoom && ora - attesaZoom >= TEMPO_ZOOM) { iniziaZoom(pizzicate); navigator.vibrate?.(25); }
+      else if (zoom) aggiornaZoom(pizzicate);
+      lista.forEach((m) => { m.armato = !!zoom && m.pinch; m.carica = !zoom && m.pinch; disegna(m); });
       return;
     }
+    attesaZoom = 0;
     if (zoom) { zoom = null; riprendiRotazione(); }
     for (const m of lista) {
       if (m.inizioPinch) { m.inizioPinch = false; iniziaPressione(m, ora); }
-      if (m.pinch && m.press) muovi(m);
-      if (m.fineP) { m.fineP = false; rilascia(m, ora); }
+      if (m.pinch && m.press) muovi(m, ora);
+      if (m.fineP) { m.fineP = false; rilascia(m); }
+      m.armato = !!(m.pinch && m.press && m.press.armato);
+      m.carica = !!(m.pinch && m.press && !m.press.armato);
+      disegna(m);
     }
     // al passaggio sopra un punto si vede il nome; il pallino cambia bordo sopra ciò che si può toccare
     if (ora - ultimoHover > 70) {
@@ -313,7 +331,7 @@ export function creaControlloMani(api) {
     }
     attivo = true;
     video.hidden = !anteprima;
-    stato('Mostra le mani: pizzica indice e pollice per cliccare, trascina per ruotare o scorrere.', 7000);
+    stato('Pizzico rapido = clic. Per ruotare o scorrere tieni il pizzico finché il pallino si riempie, poi muovi la mano.', 9000);
     ciclo();
     return true;
   }
@@ -329,6 +347,7 @@ export function creaControlloMani(api) {
     landmarker = null;
     for (const k of [...mani.keys()]) rimuoviMano(k);
     zoom = null;
+    attesaZoom = 0;
     impostaSopra(null);
     riprendiRotazione();
     stato('');

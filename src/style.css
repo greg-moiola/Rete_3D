@@ -333,3 +333,6 @@ html, body {
 .mano.pollice { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-width: 1px; box-shadow: none; opacity: 0.85; background: var(--c); }
 .tocco-mano { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; z-index: 99; animation: tocco-mano 0.5s ease-out forwards; }
 @keyframes tocco-mano { to { transform: scale(4); opacity: 0; } }
+/* durante l'attesa del pizzico "tenuto" un anello si stringe attorno al pallino; a fine attesa il pallino si riempie */
+.mano.carica::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid var(--c); pointer-events: none; animation: carica-mano var(--tenuta, 1500ms) linear forwards; }
+@keyframes carica-mano { from { transform: scale(1.8); opacity: 0.15; } to { transform: scale(0.95); opacity: 0.95; } }
