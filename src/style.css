@@ -321,3 +321,13 @@ html, body {
   body.schema-aperto #comandi { left: calc(min(400px, 100vw) + 14px); }
   body.schema-aperto #impostazioni { left: calc(min(400px, 100vw) + 14px); }
 }
+
+/* ---------- controllo con le mani ---------- */
+#cam { position: fixed; right: 14px; bottom: 14px; width: 150px; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); opacity: 0.45; border: 1px solid var(--linea); border-radius: 3px; background: #000; z-index: 8; pointer-events: none; }
+#cam[hidden] { display: none; }
+#stato-mani { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); max-width: 90vw; padding: 6px 12px; border: 1px solid var(--linea); border-radius: 3px; background: var(--pannello); backdrop-filter: blur(10px); font-family: var(--mono); font-size: 0.72rem; text-align: center; z-index: 40; pointer-events: none; }
+#stato-mani[hidden] { display: none; }
+.mano { position: fixed; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 22%, transparent); box-shadow: 0 0 14px var(--c); pointer-events: none; z-index: 100; will-change: transform; transition: width 0.12s, height 0.12s, margin 0.12s, background 0.12s; }
+.mano.pinch { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--c); }
+.mano.su-elemento { border-color: #fff; }
+.mano.pollice { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-width: 1px; box-shadow: none; opacity: 0.85; background: var(--c); }

@@ -7,6 +7,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { costruisciGrafo, DIMENSIONI, rng } from './layout.js';
+import { creaControlloMani } from './mani.js';
 
 const $ = (id) => document.getElementById(id);
 const riduciMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -429,6 +430,24 @@ btnRot.addEventListener('click', () => {
 });
 $('btn-home').addEventListener('click', vistaGenerale);
 
+// ------------------------------------------------------------------ controllo con le mani (fotocamera)
+const mani = creaControlloMani({
+  camera, controlli, nodoSotto, seleziona, deseleziona,
+  getSelezionato: () => selezionato,
+  impostaSopra: (n) => { sopra = n; renderer.domElement.style.cursor = n ? 'pointer' : 'grab'; },
+  pausaRotazione: () => { controlli.autoRotate = false; clearTimeout(timerRotazione); },
+  riprendiRotazione,
+  annullaVolo: () => { volo = null; },
+  eScena: (el) => el === renderer.domElement,
+});
+const btnMani = $('btn-mani');
+const segnaMani = (acceso) => btnMani.setAttribute('aria-pressed', String(!!acceso));
+btnMani.addEventListener('click', async () => {
+  if (mani.attivo()) { mani.ferma(); segnaMani(false); }
+  else segnaMani(await mani.avvia());
+});
+$('imp-anteprima').addEventListener('change', (e) => mani.impostaAnteprima(e.target.checked));
+
 // ------------------------------------------------------------------ impostazioni grafiche
 function applicaImpostazioni() {
   bagliore.strength = imp.bagliore;
@@ -689,3 +708,5 @@ function animazione() {
 aggiornaEvidenza();
 daIndirizzo();
 animazione();
+// all'apertura chiede subito il permesso della fotocamera frontale
+mani.avvia().then(segnaMani);

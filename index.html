@@ -10,6 +10,8 @@
 </head>
 <body>
   <div id="scena"></div>
+  <video id="cam" playsinline muted autoplay hidden></video>
+  <div id="stato-mani" hidden role="status"></div>
 
   <header id="barra">
     <h1 id="titolo-rete">Rete di conoscenza</h1>
@@ -22,6 +24,7 @@
   <div id="comandi">
     <button id="btn-home" type="button">vista generale</button>
     <button id="btn-rotazione" type="button" aria-pressed="true">rotazione</button>
+    <button id="btn-mani" type="button" aria-pressed="false" title="Controllo con le mani tramite fotocamera">mani</button>
     <button id="btn-schema" type="button" aria-expanded="false" aria-controls="schema">mostra schema</button>
     <button id="btn-impostazioni" type="button" aria-expanded="false" aria-controls="impostazioni">impostazioni</button>
   </div>
@@ -33,6 +36,7 @@
     <label><span>profondità</span><input id="imp-profondita" type="range" min="0" max="0.004" step="0.0001" value="0.0009" /></label>
     <label><span>velocità rotazione</span><input id="imp-velocita" type="range" min="0" max="2" step="0.05" value="0.45" /></label>
     <label><span>dimensione etichette</span><input id="imp-etichette" type="range" min="0.7" max="1.6" step="0.05" value="1" /></label>
+    <label class="spunta"><input id="imp-anteprima" type="checkbox" checked /><span>anteprima fotocamera</span></label>
     <button id="imp-reset" type="button">ripristina</button>
   </section>
 
