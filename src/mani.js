@@ -16,7 +16,7 @@ const SOGLIA_PIZZICO_OFF = 0.46;  // sopra = pizzico rilasciato
 const MARGINI = { x0: 0.12, x1: 0.88, y0: 0.1, y1: 0.8 }; // parte dell'inquadratura che copre tutto lo schermo
 const LISCIATURA_PUNTA = 0.55;    // 0..1: più alto = più reattivo, più basso = più stabile
 const LISCIATURA_PALMO = 0.4;
-const SOGLIA_TRASCINAMENTO = 18;  // pixel di movimento oltre i quali un pizzico diventa trascinamento
+const SOGLIA_TRASCINAMENTO = 38;  // pixel di movimento oltre i quali un pizzico diventa trascinamento (più alto = clic più facile)
 const VELOCITA_ROTAZIONE = 0.9;
 
 const INTERATTIVO = 'button, a, input, select, label, #risultati li';
@@ -27,7 +27,7 @@ const distanza = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const liscia = (prec, nuovo, a) => ({ x: prec.x + (nuovo.x - prec.x) * a, y: prec.y + (nuovo.y - prec.y) * a });
 
 export function creaControlloMani(api) {
-  const { camera, controlli, nodoSotto, seleziona, deseleziona, getSelezionato, impostaSopra, pausaRotazione, riprendiRotazione, annullaVolo, eScena } = api;
+  const { camera, controlli, nodoVicino, seleziona, deseleziona, getSelezionato, impostaSopra, pausaRotazione, riprendiRotazione, annullaVolo, eScena } = api;
   const video = document.getElementById('cam');
   const avviso = document.getElementById('stato-mani');
 
@@ -112,6 +112,26 @@ export function creaControlloMani(api) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
   const elementoA = (x, y) => document.elementFromPoint(x, y);
+  // pulsanti e voci piccole: se il pizzico cade vicino, si prende l'elemento interattivo più vicino (entro ~24 px)
+  function interattivoVicino(x, y) {
+    const punti = [[0, 0]];
+    for (const r of [12, 24]) for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4; punti.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    for (const [dx, dy] of punti) {
+      const e = elementoA(x + dx, y + dy);
+      const t = e && e.closest(INTERATTIVO);
+      if (t) return t;
+    }
+    return null;
+  }
+  // piccolo anello che conferma il clic
+  function lampeggia(x, y) {
+    const el = document.createElement('div');
+    el.className = 'tocco-mano';
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    document.body.append(el);
+    setTimeout(() => el.remove(), 500);
+  }
 
   // ------------------------------------------------------------------ pizzico: inizio, movimento, fine
   function iniziaPressione(m, ora) {
@@ -120,8 +140,10 @@ export function creaControlloMani(api) {
     const pr = { x: p0.x, y: p0.y, palmo0: { ...m.palmo }, palmoPrec: { ...m.palmo }, t: ora, trascinato: false, modo: 'niente', el: null, scorrevole: null, scroll0: 0 };
     if (el) {
       pr.scorrevole = trovaScorrevole(el);
-      const interattivo = el.closest(INTERATTIVO);
-      if (interattivo && interattivo.matches('input[type="range"]')) { pr.modo = 'cursore'; pr.el = interattivo; }
+      const interattivo = el.closest(INTERATTIVO) || (eScena(el) ? null : interattivoVicino(p0.x, p0.y));
+      const cursore = interattivo && (interattivo.matches('input[type="range"]') ? interattivo
+        : interattivo.matches('label') ? interattivo.querySelector('input[type="range"]') : null);
+      if (cursore) { pr.modo = 'cursore'; pr.el = cursore; }
       else if (interattivo) { pr.modo = 'tocco'; pr.el = interattivo; }
       else if (pr.scorrevole) { pr.modo = 'scorri'; pr.el = pr.scorrevole; pr.scroll0 = pr.scorrevole.scrollTop; }
       else if (eScena(el)) pr.modo = 'scena';
@@ -159,9 +181,11 @@ export function creaControlloMani(api) {
     if (!pr) return;
     const breve = ora - pr.t < 1800;
     if (pr.modo === 'tocco' && !pr.trascinato && breve) {
+      lampeggia(pr.x, pr.y);
       pr.el.click();
     } else if (pr.modo === 'scena' && !pr.trascinato && breve) {
-      const n = nodoSotto({ clientX: pr.x, clientY: pr.y });
+      lampeggia(pr.x, pr.y);
+      const n = nodoVicino(pr.x, pr.y);
       if (n) seleziona(n);
       else if (getSelezionato()) deseleziona();
     }
@@ -219,9 +243,9 @@ export function creaControlloMani(api) {
       for (const m of lista) {
         if (m.pinch) continue;
         const el = elementoA(m.idx.x, m.idx.y);
-        const sopraElemento = !!(el && (el.closest(INTERATTIVO) || trovaScorrevole(el)));
+        const sopraElemento = !!(el && (el.closest(INTERATTIVO) || trovaScorrevole(el) || (!eScena(el) && interattivoVicino(m.idx.x, m.idx.y))));
         m.elIdx.classList.toggle('su-elemento', sopraElemento);
-        if (!nodoHover && el && eScena(el)) nodoHover = nodoSotto({ clientX: m.idx.x, clientY: m.idx.y });
+        if (!nodoHover && el && eScena(el)) nodoHover = nodoVicino(m.idx.x, m.idx.y);
       }
       impostaSopra(nodoHover);
     }

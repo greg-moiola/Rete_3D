@@ -389,6 +389,23 @@ function nodoSotto(ev) {
   return hit.length ? hit[0].object.userData.nodo : null;
 }
 
+// per le mani: il punto più vicino sullo schermo entro un certo raggio (molto più facile da centrare dei sottili bersagli del mouse)
+const vProiezione = new THREE.Vector3();
+function nodoVicino(x, y, raggioPx = 52) {
+  let migliore = null, punteggioMin = Infinity;
+  for (const n of nodi) {
+    vProiezione.copy(n.pos).project(camera);
+    if (vProiezione.z < -1 || vProiezione.z > 1) continue;
+    const sx = (vProiezione.x * 0.5 + 0.5) * innerWidth;
+    const sy = (-vProiezione.y * 0.5 + 0.5) * innerHeight;
+    const d = Math.hypot(sx - x, sy - y);
+    if (d > raggioPx) continue;
+    const punteggio = d + vProiezione.z * 6; // a parità, vince il punto più vicino alla camera
+    if (punteggio < punteggioMin) { punteggioMin = punteggio; migliore = n; }
+  }
+  return migliore;
+}
+
 let giu = null;
 renderer.domElement.addEventListener('pointerdown', (e) => { giu = { x: e.clientX, y: e.clientY }; });
 renderer.domElement.addEventListener('pointerup', (e) => {
@@ -432,7 +449,7 @@ $('btn-home').addEventListener('click', vistaGenerale);
 
 // ------------------------------------------------------------------ controllo con le mani (fotocamera)
 const mani = creaControlloMani({
-  camera, controlli, nodoSotto, seleziona, deseleziona,
+  camera, controlli, nodoVicino, seleziona, deseleziona,
   getSelezionato: () => selezionato,
   impostaSopra: (n) => { sopra = n; renderer.domElement.style.cursor = n ? 'pointer' : 'grab'; },
   pausaRotazione: () => { controlli.autoRotate = false; clearTimeout(timerRotazione); },

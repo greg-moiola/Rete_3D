@@ -331,3 +331,5 @@ html, body {
 .mano.pinch { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--c); }
 .mano.su-elemento { border-color: #fff; }
 .mano.pollice { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-width: 1px; box-shadow: none; opacity: 0.85; background: var(--c); }
+.tocco-mano { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; z-index: 99; animation: tocco-mano 0.5s ease-out forwards; }
+@keyframes tocco-mano { to { transform: scale(4); opacity: 0; } }
